@@ -16,14 +16,10 @@ float4 main(PS_INPUT input) : COLOR
     float3 baseColor = texColor.rgb * ao;
 
  if (g_Flags.z > 0.5f) {
-     float palU = min((input.vertColor.b * 255.0f + 0.5f) / 64.0f, 0.492f);
+     float palU = (input.vertColor.b * 255.0f + 0.5f) / 64.0f;
      float palV = saturate(g_Flags.w);
 
      float3 palSample = tex2D(texPalette, float2(palU, palV)).rgb;
-
-     if (palSample.b > 0.15f && palSample.g < palSample.b * 0.45f) {
-         palSample = float3(1.0f, 1.0f, 1.0f);
-     }
 
      float3 tinted = lerp(float3(1.0f, 1.0f, 1.0f), palSample, texColor.a);
      baseColor = texColor.rgb * tinted * ao;
