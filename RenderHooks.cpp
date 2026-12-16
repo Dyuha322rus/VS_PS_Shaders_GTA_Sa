@@ -811,18 +811,37 @@ static RwTexture* FindTextureInTxdChain(const char* name)
 static ActiveShaderEntry BuildShaderEntryForMaterial(RpMaterial* mat) {
     ActiveShaderEntry entry;
     memset(&entry, 0, sizeof(entry));
-    if (!mat || !mat->texture || !mat->texture->raster) return entry;
+    if (!mat) return entry;
+
+    static std::unordered_set<RpMaterial*> s_LoggedMaterials;
+    unsigned int dType = GetMaterialDecalType(mat);
+    GtaVMaterialData* mData = GetMaterialData(mat);
+    entry.material = mat;
+    entry.decalType = dType;
+    if (mData) entry.flags = mData->flags;
+
+    if (!mat->texture || !mat->texture->raster) {
+        if (s_LoggedMaterials.insert(mat).second) {
+            const char* palName = (mData && mData->paletteTexName[0]) ? mData->paletteTexName : "<none>";
+            WriteLog("[MAT_LOAD_NO_BASE] mat=%p type=%u flags=0x%08X texture=%p raster=%p palName=%s",
+                mat, dType, entry.flags, mat->texture,
+                mat->texture ? mat->texture->raster : nullptr, palName);
+        }
+        return entry;
+    }
 
     IDirect3DBaseTexture9* d3dTex = *(IDirect3DBaseTexture9**)((BYTE*)mat->texture->raster + sizeof(RwRaster));
-    if (!d3dTex) return entry;
+    if (!d3dTex) {
+        if (s_LoggedMaterials.insert(mat).second) {
+            const char* palName = (mData && mData->paletteTexName[0]) ? mData->paletteTexName : "<none>";
+            WriteLog("[MAT_LOAD_NO_D3D] mat=%p type=%u flags=0x%08X base=%s raster=%p palName=%s",
+                mat, dType, entry.flags, mat->texture->name, mat->texture->raster, palName);
+        }
+        return entry;
+    }
 
-    unsigned int dType = GetMaterialDecalType(mat);
-    entry.material = mat;
     entry.baseD3DTex = d3dTex;
     entry.baseRwTex = mat->texture;
-    entry.decalType = dType;
-
-    GtaVMaterialData* mData = GetMaterialData(mat);
     if (mData) {
         entry.flags = mData->flags;
         entry.params = mData->params;
@@ -904,7 +923,6 @@ static ActiveShaderEntry BuildShaderEntryForMaterial(RpMaterial* mat) {
     }
 
     // Log each RpMaterial once, including failed palette lookup.
-    static std::unordered_set<RpMaterial*> s_LoggedMaterials;
     if (s_LoggedMaterials.insert(mat).second) {
         const char* baseName = (mat->texture && mat->texture->name[0]) ? mat->texture->name : "<unnamed>";
         const char* palName = (entry.paletteRwTex && entry.paletteRwTex->name[0]) ? entry.paletteRwTex->name :
