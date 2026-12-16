@@ -72,6 +72,13 @@ static void LogActivePipelineState(const char* phase, IDirect3DDevice9* device,
     const ActiveShaderEntry& entry, RpGeometry* geom, UINT startIndex, UINT primCount)
 {
     if (!device) return;
+    static std::unordered_set<size_t> s_LoggedPipelineKeys;
+    size_t key = ((size_t)entry.material >> 4) ^
+        ((size_t)geom >> 7) ^
+        ((size_t)entry.meshIndex * 0x9E3779B1u) ^
+        ((size_t)startIndex * 0x85EBCA6Bu) ^
+        ((size_t)primCount * 0xC2B2AE35u);
+    if (!s_LoggedPipelineKeys.insert(key).second) return;
     IDirect3DPixelShader9* ps = nullptr;
     IDirect3DVertexShader9* vs = nullptr;
     IDirect3DBaseTexture9* tex[5] = { nullptr, nullptr, nullptr, nullptr, nullptr };
@@ -708,11 +715,16 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
                 device->GetTexture(2, &activeTex2);
                 device->GetTexture(3, &activeTex3);
                 device->GetTexture(4, &activeTex4);
-                WriteLog("[MAT_ACTIVE_NORMAL] mat=%p geom=%p mesh=%d base=%s tanVB=%p tanDecl=%p tintSelector=%.6f flags=0x%08X PS=%p VS=%p tex0=%p tex1=%p tex2=%p tex3=%p tex4=%p",
-                    matched.material, g_pCurrentGeometry, matched.meshIndex,
-                    (matched.baseRwTex && matched.baseRwTex->name[0]) ? matched.baseRwTex->name : "<unnamed>",
-                    tanData->pTangentVB, tanData->pDecl, matched.params.tintSelector, matched.flags,
-                    activePS, activeVS, activeTex0, activeTex1, activeTex2, activeTex3, activeTex4);
+                static std::unordered_set<size_t> s_LoggedNormalActive;
+                size_t normalKey = ((size_t)matched.material >> 4) ^ ((size_t)g_pCurrentGeometry >> 7) ^
+                    ((size_t)matched.meshIndex * 0x9E3779B1u);
+                if (s_LoggedNormalActive.insert(normalKey).second) {
+                    WriteLog("[MAT_ACTIVE_NORMAL] mat=%p geom=%p mesh=%d base=%s tanVB=%p tanDecl=%p tintSelector=%.6f flags=0x%08X PS=%p VS=%p tex0=%p tex1=%p tex2=%p tex3=%p tex4=%p",
+                        matched.material, g_pCurrentGeometry, matched.meshIndex,
+                        (matched.baseRwTex && matched.baseRwTex->name[0]) ? matched.baseRwTex->name : "<unnamed>",
+                        tanData->pTangentVB, tanData->pDecl, matched.params.tintSelector, matched.flags,
+                        activePS, activeVS, activeTex0, activeTex1, activeTex2, activeTex3, activeTex4);
+                }
                 if (activePS) activePS->Release();
                 if (activeVS) activeVS->Release();
                 if (activeTex0) activeTex0->Release();
@@ -722,8 +734,13 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
                 if (activeTex4) activeTex4->Release();
                 LogActivePipelineState("BEFORE_DRAW", device, matched, g_pCurrentGeometry, startIndex, primCount);
                 HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
-                WriteLog("[MAT_DRAW_RESULT] mat=%p geom=%p mesh=%d start=%u prims=%u hr=0x%08X",
-                    matched.material, g_pCurrentGeometry, matched.meshIndex, startIndex, primCount, (unsigned int)hr);
+                static std::unordered_set<size_t> s_LoggedDrawResults;
+                size_t resultKey = ((size_t)matched.material >> 4) ^ ((size_t)g_pCurrentGeometry >> 7) ^
+                    ((size_t)matched.meshIndex * 0x9E3779B1u) ^ ((size_t)startIndex * 0x85EBCA6Bu);
+                if (s_LoggedDrawResults.insert(resultKey).second) {
+                    WriteLog("[MAT_DRAW_RESULT] mat=%p geom=%p mesh=%d start=%u prims=%u hr=0x%08X",
+                        matched.material, g_pCurrentGeometry, matched.meshIndex, startIndex, primCount, (unsigned int)hr);
+                }
                 device->SetSamplerState(3, D3DSAMP_MINFILTER, prevMin3);
                 device->SetSamplerState(3, D3DSAMP_MAGFILTER, prevMag3);
                 device->SetSamplerState(3, D3DSAMP_MIPFILTER, prevMip3);
@@ -760,12 +777,17 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
                 return hr;
             }
             else {
-                WriteLog("[MAT_TANGENT_FAIL] mat=%p geom=%p mesh=%d base=%s type=%u flags=0x%08X decl=%p numVerts=%u numTris=%u",
-                    matched.material, g_pCurrentGeometry, matched.meshIndex,
-                    (matched.baseRwTex && matched.baseRwTex->name[0]) ? matched.baseRwTex->name : "<unnamed>",
-                    matched.decalType, matched.flags, prevDecl,
-                    g_pCurrentGeometry ? g_pCurrentGeometry->numVertices : 0,
-                    g_pCurrentGeometry ? g_pCurrentGeometry->numTriangles : 0);
+                static std::unordered_set<size_t> s_LoggedTangentRouteFailures;
+                size_t failKey = ((size_t)matched.material >> 4) ^ ((size_t)g_pCurrentGeometry >> 7) ^
+                    ((size_t)matched.meshIndex * 0x9E3779B1u);
+                if (s_LoggedTangentRouteFailures.insert(failKey).second) {
+                    WriteLog("[MAT_TANGENT_FAIL] mat=%p geom=%p mesh=%d base=%s type=%u flags=0x%08X decl=%p numVerts=%u numTris=%u",
+                        matched.material, g_pCurrentGeometry, matched.meshIndex,
+                        (matched.baseRwTex && matched.baseRwTex->name[0]) ? matched.baseRwTex->name : "<unnamed>",
+                        matched.decalType, matched.flags, prevDecl,
+                        g_pCurrentGeometry ? g_pCurrentGeometry->numVertices : 0,
+                        g_pCurrentGeometry ? g_pCurrentGeometry->numTriangles : 0);
+                }
             }
             if (prevDecl) prevDecl->Release();
         }
