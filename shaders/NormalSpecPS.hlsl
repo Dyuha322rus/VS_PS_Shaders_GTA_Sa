@@ -52,14 +52,7 @@ float4 main(PS_INPUT input) : COLOR
 
         float3 palSample = tex2Dlod(texPalette, float4(palU, palV, 0.0f, 0.0f)).rgb;
 
-        // Отсекаем техническую мадженту (255,0,255) и сине-фиолетовые пустые ячейки палитры Xbox 360
-        if (palSample.b > 0.35f && palSample.g < palSample.b * 0.45f) {
-            palSample = float3(1.0f, 1.0f, 1.0f);
-        }
-
         if (g_DecalMode.x > 0.5f) {
-            float luma = dot(palSample, float3(0.299f, 0.587f, 0.114f));
-            palSample = clamp(float3(luma, luma, luma), 0.65f, 1.0f);
             baseColor = diffTex.rgb * palSample;
         } else {
             float3 finalTint = lerp(float3(1.0f, 1.0f, 1.0f), palSample, diffTex.a);
