@@ -5,6 +5,7 @@
 #include <d3d9.h>
 #include <vector>
 #include <cstring>
+#include <unordered_set>
 #include "TangentGenerator.h"
 #include <d3dx9.h>
 #include "CTxdStore.h" 
@@ -128,6 +129,31 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
             for (int k = 0; k < 4; k++) {
                 matched.normD3DTex[k] = GetLiveD3DTex(matched.normRwTex[k], matched.normD3DTex[k]);
             }
+        }
+
+        // Material-routing diagnostics: capped to avoid flooding the log.
+        static unsigned int s_MaterialRouteLogCount = 0;
+        if (found && s_MaterialRouteLogCount < 500) {
+            ++s_MaterialRouteLogCount;
+            const char* baseName = (matched.baseRwTex && matched.baseRwTex->name[0]) ? matched.baseRwTex->name : "<unnamed>";
+            const char* palName = (matched.paletteRwTex && matched.paletteRwTex->name[0]) ? matched.paletteRwTex->name : "<none>";
+            const char* route = "ORIGINAL_OR_UNHANDLED";
+            switch (matched.decalType) {
+            case GTAV_MAT_DEFAULT: route = g_pDefaultPS ? "DEFAULT_PS" : "DEFAULT_PS_MISSING"; break;
+            case GTAV_MAT_DECAL_ALPHA: route = g_pDecalAlphaPS ? "DECAL_ALPHA_PS" : "DECAL_ALPHA_PS_MISSING"; break;
+            case GTAV_MAT_DECAL_DIRT: route = g_pDecalMultiplyPS ? "DECAL_DIRT_PS" : "DECAL_DIRT_FALLBACK"; break;
+            case GTAV_MAT_TERRAIN_4LYR: route = (g_pTerrainBlendPS && g_pTerrainVS) ? "TERRAIN_4LYR" : "TERRAIN_SHADER_MISSING"; break;
+            case GTAV_MAT_CUTOUT: route = g_pCutoutPS ? "CUTOUT_PS" : "CUTOUT_PS_MISSING"; break;
+            case GTAV_MAT_NORMAL_SPEC:
+            case GTAV_MAT_NORMAL_DECAL: route = (g_pNormalSpecPS && g_pNormalVS) ? "NORMAL_SPEC_CANDIDATE" : "NORMAL_SPEC_SHADER_MISSING"; break;
+            case GTAV_MAT_CABLE: route = (g_pCablePS && g_pCableVS) ? "CABLE" : "CABLE_SHADER_MISSING"; break;
+            case GTAV_MAT_TREES: route = (g_pTreesPS && g_pTreesVS) ? "TREES" : "TREES_FALLBACK"; break;
+            default: break;
+            }
+            WriteLog("[MAT_ROUTE #%u] geom=%p mesh=%d start=%u prims=%u type=%u flags=0x%08X base=%s pal=%s palD3D=%p baseD3D=%p route=%s",
+                s_MaterialRouteLogCount, g_pCurrentGeometry, matched.meshIndex,
+                startIndex, primCount, matched.decalType, matched.flags,
+                baseName, palName, matched.paletteD3DTex, matched.baseD3DTex, route);
         }
 
         // Ýòàï 4. Äèàãíîñòè÷åñêîå ëîãèðîâàíèå DrawIndexedPrimitive äëÿ prop_dumpster_02b
@@ -786,6 +812,17 @@ static ActiveShaderEntry BuildShaderEntryForMaterial(RpMaterial* mat) {
         if (mData->paletteRwTexture && mData->paletteRwTexture->raster) {
             entry.paletteD3DTex = *(IDirect3DBaseTexture9**)((BYTE*)mData->paletteRwTexture->raster + sizeof(RwRaster));
         }
+    }
+
+    // Log each RpMaterial once, including failed palette lookup.
+    static std::unordered_set<RpMaterial*> s_LoggedMaterials;
+    if (s_LoggedMaterials.size() < 256 && s_LoggedMaterials.insert(mat).second) {
+        const char* baseName = (mat->texture && mat->texture->name[0]) ? mat->texture->name : "<unnamed>";
+        const char* palName = (entry.paletteRwTex && entry.paletteRwTex->name[0]) ? entry.paletteRwTex->name :
+            ((mData && mData->paletteTexName[0]) ? mData->paletteTexName : "<none>");
+        WriteLog("[MAT_LOAD] mat=%p type=%u flags=0x%08X base=%s baseD3D=%p palName=%s palRW=%p palD3D=%p",
+            mat, entry.decalType, entry.flags, baseName, entry.baseD3DTex,
+            palName, entry.paletteRwTex, entry.paletteD3DTex);
     }
     return entry;
 }
