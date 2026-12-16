@@ -15,6 +15,8 @@ IDirect3DPixelShader9* g_pCablePS = nullptr;
 IDirect3DVertexShader9* g_pNormalVS = nullptr;
 IDirect3DVertexShader9* g_pTerrainVS = nullptr;
 IDirect3DVertexShader9* g_pCableVS = nullptr;
+IDirect3DPixelShader9* g_pTreesPS = nullptr;
+IDirect3DVertexShader9* g_pTreesVS = nullptr;
 
 static IDirect3DPixelShader9* LoadPSFromFile(IDirect3DDevice9* device, const char* relPath, const char* name, const char* target = "ps_2_0") {
     ID3DXBuffer* pShaderBuf = nullptr;
@@ -75,6 +77,8 @@ bool EnsureShadersCreated() {
     if (!g_pDefaultPS) g_pDefaultPS = LoadPSFromFile(device, "shaders\\DefaultPS.hlsl", "DefaultPS", "ps_2_0");
     if (!g_pCablePS)  g_pCablePS = LoadPSFromFile(device, "shaders\\CablePS.hlsl", "CablePS", "ps_2_0");
     if (!g_pCableVS)  g_pCableVS = LoadVSFromFile(device, "shaders\\CableVS.hlsl", "CableVS");
+    if (!g_pTreesPS) g_pTreesPS = LoadPSFromFile(device, "shaders\\TreesPS.hlsl", "TreesPS", "ps_3_0");
+    if (!g_pTreesVS) g_pTreesVS = LoadVSFromFile(device, "shaders\\TreesVS.hlsl", "TreesVS");
 
     // Возвращаем true, если загрузился хотя бы базовый шейдер декалей
     return (g_pDecalAlphaPS != nullptr);
@@ -89,6 +93,8 @@ void ReleaseAllShaders() {
     if (g_pDefaultPS) { g_pDefaultPS->Release();       g_pDefaultPS = nullptr; }
     if (g_pTerrainVS) { g_pTerrainVS->Release(); g_pTerrainVS = nullptr; }
     if (g_pNormalVS) { g_pNormalVS->Release(); g_pNormalVS = nullptr; }
-    if (!g_pCablePS) { g_pCablePS->Release(); g_pCablePS = nullptr; }
-    if (!g_pCableVS) { g_pCableVS->Release(); g_pCableVS = nullptr; }
+    if (g_pCablePS) { g_pCablePS->Release(); g_pCablePS = nullptr; }
+    if (g_pCableVS) { g_pCableVS->Release(); g_pCableVS = nullptr; }
+    if (g_pTreesPS) { g_pTreesPS->Release(); g_pTreesPS = nullptr; }
+    if (g_pTreesVS) { g_pTreesVS->Release(); g_pTreesVS = nullptr; }
 }

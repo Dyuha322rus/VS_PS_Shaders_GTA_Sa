@@ -15,7 +15,8 @@ enum GtaVMatType {
     GTAV_MAT_CUTOUT = 4,
     GTAV_MAT_NORMAL_SPEC = 5,
     GTAV_MAT_NORMAL_DECAL = 6,
-    GTAV_MAT_CABLE = 7
+    GTAV_MAT_CABLE = 7,
+    GTAV_MAT_TREES = 8
 };
 
 enum GtaVMatFlags : uint32_t {
@@ -62,6 +63,7 @@ struct DecalMaterialExt {
 struct GtaVMaterialData {
     uint32_t         decalType;
     uint32_t         flags;
+    uint32_t uniqueId;
     GtaVShaderParams params;
     char             extraTexNames[EXTRA_LAYERS_COUNT][TEX_NAME_LEN];
     RwTexture* extraRwTextures[EXTRA_LAYERS_COUNT];

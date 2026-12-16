@@ -5,6 +5,7 @@
 #include "PluginLog.h"
 #include <cstdio>
 #include "TangentGenerator.h"
+#include "EntityVisuals.h"
 
 using namespace plugin;
 
@@ -16,11 +17,13 @@ public:
             fprintf(f, "=== GTAV Decal & Terrain Pipeline Started ===\n");
             fclose(f);
         }
+        InstallEntityVisualHooks();
         Events::attachRwPluginsEvent += [] {
             RegisterDecalMaterialPlugin();
             };
         Events::initRwEvent += [] {
             InstallRenderHook();
+  
             };
         Events::d3dLostEvent += [] {
             ReleaseAllShaders();

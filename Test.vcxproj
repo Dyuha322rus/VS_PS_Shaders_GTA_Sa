@@ -610,6 +610,7 @@ xcopy /Y "$(TargetPath)" "$(GTA_IV_DIR)\scripts"
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="EntityVisuals.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="PluginLog.cpp" />
     <ClCompile Include="RenderHooks.cpp" />
@@ -621,6 +622,7 @@ xcopy /Y "$(TargetPath)" "$(GTA_IV_DIR)\scripts"
     <None Include="README.md" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="EntityVisuals.h" />
     <ClInclude Include="PluginLog.h" />
     <ClInclude Include="RenderHooks.h" />
     <ClInclude Include="RwDecalPlugin.h" />

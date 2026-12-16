@@ -23,7 +23,6 @@ static void* DecalPluginDestructor(void* object, RwInt32 offsetInObject, RwInt32
         if (it->second.normalRwTexture) RwTextureDestroy(it->second.normalRwTexture);
         if (it->second.specRwTexture) RwTextureDestroy(it->second.specRwTexture);
         if (it->second.paletteRwTexture) RwTextureDestroy(it->second.paletteRwTexture);
-        if (it->second.paletteRwTexture) RwTextureDestroy(it->second.paletteRwTexture);
         if (it->second.lookupRwTexture) RwTextureDestroy(it->second.lookupRwTexture);
         g_MaterialDataMap.erase(it);
     }
@@ -74,17 +73,11 @@ static RwStream* DecalPluginStreamRead(RwStream* stream, RwInt32 binaryLength, v
             memcpy(data.paletteTexName, chunk.paletteTexName, sizeof(data.paletteTexName));
             memcpy(data.lookupTexName, chunk.lookupTexName, sizeof(data.lookupTexName));
             g_MaterialDataMap[(RpMaterial*)object] = data;
-            WriteLog("[MAT CHUNK] dType=%u flags=0x%X norm=[%s] pal=[%s]",
-                chunk.decalType, chunk.flags, chunk.normalTexName, chunk.paletteTexName);
-            if (*chunk.paletteTexName != '\0') {
-                WriteLog("[PALETTE CHUNK] len=%d name=[%s] selector=%.3f",
-                    binaryLength, chunk.paletteTexName, chunk.params.tintSelector);
-            }
-            if (chunk.decalType == GTAV_MAT_TERRAIN_4LYR) {
-                WriteLog("[TERRAIN V3] layers: [%s], [%s], [%s] | lookup=[%s]",
-                    *(chunk.extraTexNames + 0), *(chunk.extraTexNames + 1), *(chunk.extraTexNames + 2),
-                    chunk.lookupTexName);
-            }
+            RpMaterial* pMat = (RpMaterial*)object;
+            static uint32_t s_MatUniqueCounter = 1;
+            data.uniqueId = s_MatUniqueCounter++;
+            // Кодируем uniqueId в surfaceProps.specular (D3D9 передаст это значение в D3DMATERIAL9::Specular.r при SetMaterial!)
+            pMat->surfaceProps.specular = (float)data.uniqueId;
         }
     }
     else if (binaryLength >= 4) {
