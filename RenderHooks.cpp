@@ -68,6 +68,33 @@ static inline IDirect3DBaseTexture9* GetLiveD3DTex(RwTexture* rwTex, IDirect3DBa
     return fallback;
 }
 
+static void LogActivePipelineState(const char* phase, IDirect3DDevice9* device,
+    const ActiveShaderEntry& entry, RpGeometry* geom, UINT startIndex, UINT primCount)
+{
+    if (!device) return;
+    IDirect3DPixelShader9* ps = nullptr;
+    IDirect3DVertexShader9* vs = nullptr;
+    IDirect3DBaseTexture9* tex[5] = { nullptr, nullptr, nullptr, nullptr, nullptr };
+    DWORD alphaBlend = 0, srcBlend = 0, dstBlend = 0, alphaTest = 0, zWrite = 0, cull = 0;
+    device->GetPixelShader(&ps);
+    device->GetVertexShader(&vs);
+    for (DWORD i = 0; i < 5; ++i) device->GetTexture(i, &tex[i]);
+    device->GetRenderState(D3DRS_ALPHABLENDENABLE, &alphaBlend);
+    device->GetRenderState(D3DRS_SRCBLEND, &srcBlend);
+    device->GetRenderState(D3DRS_DESTBLEND, &dstBlend);
+    device->GetRenderState(D3DRS_ALPHATESTENABLE, &alphaTest);
+    device->GetRenderState(D3DRS_ZWRITEENABLE, &zWrite);
+    device->GetRenderState(D3DRS_CULLMODE, &cull);
+    WriteLog("[MAT_PIPELINE_%s] mat=%p geom=%p mesh=%d start=%u prims=%u type=%u flags=0x%08X tint=%.6f PS=%p VS=%p tex0=%p tex1=%p tex2=%p tex3=%p tex4=%p blend=%u src=%u dst=%u alphaTest=%u zWrite=%u cull=%u",
+        phase, entry.material, geom, entry.meshIndex, startIndex, primCount,
+        entry.decalType, entry.flags, entry.params.tintSelector, ps, vs,
+        tex[0], tex[1], tex[2], tex[3], tex[4],
+        alphaBlend, srcBlend, dstBlend, alphaTest, zWrite, cull);
+    if (ps) ps->Release();
+    if (vs) vs->Release();
+    for (DWORD i = 0; i < 5; ++i) if (tex[i]) tex[i]->Release();
+}
+
 static std::vector<ActiveShaderEntry> g_ActiveShaders;
 static bool g_bIsCustomAtomic = false;
 
@@ -288,6 +315,7 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
                 device->SetRenderState(D3DRS_DIFFUSEMATERIALSOURCE, D3DMCS_COLOR1);
                 device->SetVertexShader(g_pTerrainVS);
                 device->SetPixelShader(g_pTerrainBlendPS);
+                LogActivePipelineState("BEFORE_DRAW", device, matched, g_pCurrentGeometry, startIndex, primCount);
                 HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
                 for (int s = 1; s <= 9; s++) {
                     device->SetTexture(s, prevTex[s - 1]);
@@ -324,7 +352,8 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
             device->SetRenderState(D3DRS_ZWRITEENABLE, TRUE);
             device->SetRenderState(D3DRS_CULLMODE, D3DCULL_NONE);
             if (g_pCutoutPS) device->SetPixelShader(g_pCutoutPS);
-            HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
+            LogActivePipelineState("BEFORE_DRAW", device, matched, g_pCurrentGeometry, startIndex, primCount);
+                HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
             device->SetRenderState(D3DRS_ALPHATESTENABLE, prevAlphaTest);
             device->SetRenderState(D3DRS_ALPHAFUNC, prevAlphaFunc);
             device->SetRenderState(D3DRS_ALPHAREF, prevAlphaRef);
@@ -377,7 +406,8 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
                 device->SetPixelShaderConstantF(0, decalFlags, 1);
                 device->SetPixelShader(g_pDecalAlphaPS);
             }
-            HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
+            LogActivePipelineState("BEFORE_DRAW", device, matched, g_pCurrentGeometry, startIndex, primCount);
+                HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
             device->SetRenderState(D3DRS_DEPTHBIAS, 0);
             device->SetRenderState(D3DRS_CULLMODE, prevCull);
             device->SetRenderState(D3DRS_ALPHABLENDENABLE, prevAlphaBlend);
@@ -420,7 +450,8 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
             matched.params.tintSelector
             };
             device->SetPixelShaderConstantF(3, defaultFlags, 1);
-            HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
+            LogActivePipelineState("BEFORE_DRAW", device, matched, g_pCurrentGeometry, startIndex, primCount);
+                HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
             device->SetTexture(3, prevTex3);
             if (prevTex3) prevTex3->Release();
             device->SetSamplerState(3, D3DSAMP_ADDRESSU, prevAddrU3);
@@ -463,7 +494,8 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
             device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
             device->SetVertexShader(g_pCableVS);
             device->SetPixelShader(g_pCablePS);
-            HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
+            LogActivePipelineState("BEFORE_DRAW", device, matched, g_pCurrentGeometry, startIndex, primCount);
+                HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
             device->SetRenderState(D3DRS_CULLMODE, prevCull);
             device->SetRenderState(D3DRS_ALPHABLENDENABLE, prevAlphaBlend);
             device->SetRenderState(D3DRS_SRCBLEND, prevSrcBlend);
@@ -526,7 +558,8 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
             else if (g_pCutoutPS) {
                 device->SetPixelShader(g_pCutoutPS);
             }
-            HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
+            LogActivePipelineState("BEFORE_DRAW", device, matched, g_pCurrentGeometry, startIndex, primCount);
+                HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
             device->SetTexture(1, prevTex1);
             if (prevTex1) prevTex1->Release();
             device->SetTexture(2, prevTex2);
@@ -687,6 +720,7 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
                 if (activeTex2) activeTex2->Release();
                 if (activeTex3) activeTex3->Release();
                 if (activeTex4) activeTex4->Release();
+                LogActivePipelineState("BEFORE_DRAW", device, matched, g_pCurrentGeometry, startIndex, primCount);
                 HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
                 WriteLog("[MAT_DRAW_RESULT] mat=%p geom=%p mesh=%d start=%u prims=%u hr=0x%08X",
                     matched.material, g_pCurrentGeometry, matched.meshIndex, startIndex, primCount, (unsigned int)hr);
