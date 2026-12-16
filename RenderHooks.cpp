@@ -186,6 +186,14 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
         if (currentTex) currentTex->Release();
 
         if (!found) {
+            static std::unordered_set<size_t> s_LoggedUnmatchedDraws;
+            size_t unmatchedKey = ((size_t)g_pCurrentGeometry >> 4) ^
+                ((size_t)startIndex * 0x9E3779B1u) ^ ((size_t)primCount * 0x85EBCA6Bu);
+            if (s_LoggedUnmatchedDraws.insert(unmatchedKey).second) {
+                WriteLog("[MAT_DRAW_UNMATCHED] geom=%p start=%u prims=%u type=%u baseTex0=%p activeMaterialCount=%u hasMeshHeader=%u",
+                    g_pCurrentGeometry, startIndex, primCount, (unsigned int)Type, currentTex,
+                    (unsigned int)g_ActiveShaders.size(), g_bCurrentGeometryHasMeshHeader ? 1u : 0u);
+            }
             return g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
         }
 
@@ -680,6 +688,8 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
                 if (activeTex3) activeTex3->Release();
                 if (activeTex4) activeTex4->Release();
                 HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
+                WriteLog("[MAT_DRAW_RESULT] mat=%p geom=%p mesh=%d start=%u prims=%u hr=0x%08X",
+                    matched.material, g_pCurrentGeometry, matched.meshIndex, startIndex, primCount, (unsigned int)hr);
                 device->SetSamplerState(3, D3DSAMP_MINFILTER, prevMin3);
                 device->SetSamplerState(3, D3DSAMP_MAGFILTER, prevMag3);
                 device->SetSamplerState(3, D3DSAMP_MIPFILTER, prevMip3);
@@ -861,7 +871,7 @@ static ActiveShaderEntry BuildShaderEntryForMaterial(RpMaterial* mat) {
 
     // Log each RpMaterial once, including failed palette lookup.
     static std::unordered_set<RpMaterial*> s_LoggedMaterials;
-    if (s_LoggedMaterials.size() < 256 && s_LoggedMaterials.insert(mat).second) {
+    if (s_LoggedMaterials.insert(mat).second) {
         const char* baseName = (mat->texture && mat->texture->name[0]) ? mat->texture->name : "<unnamed>";
         const char* palName = (entry.paletteRwTex && entry.paletteRwTex->name[0]) ? entry.paletteRwTex->name :
             ((mData && mData->paletteTexName[0]) ? mData->paletteTexName : "<none>");
