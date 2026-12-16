@@ -5,6 +5,7 @@
 #include <unordered_map>
 #include <vector>
 #include <cmath>
+#include "PluginLog.h"
 
 struct GeometryTangentData {
     IDirect3DVertexBuffer9* pTangentVB;
@@ -36,6 +37,8 @@ inline GeometryTangentData* GetOrCreateGeometryTangents(IDirect3DDevice9* device
     RwTexCoords* uvs = *geom->texCoords;
 
     if (numVerts == 0 || !mt || !mt->verts || !mt->normals || !uvs) {
+        WriteLog("[TANGENT_CREATE_FAIL] geom=%p verts=%u tris=%u morph=%p positions=%p normals=%p uv0=%p",
+            geom, numVerts, numTris, mt, mt ? mt->verts : nullptr, mt ? mt->normals : nullptr, uvs);
         return nullptr;
     }
 
@@ -93,13 +96,24 @@ inline GeometryTangentData* GetOrCreateGeometryTangents(IDirect3DDevice9* device
     }
 
     IDirect3DVertexBuffer9* pVB = nullptr;
-    if (FAILED(device->CreateVertexBuffer(numVerts * sizeof(D3DXVECTOR4), D3DUSAGE_WRITEONLY, 0, D3DPOOL_MANAGED, &pVB, nullptr))) {
+    HRESULT createHr = device->CreateVertexBuffer(numVerts * sizeof(D3DXVECTOR4), D3DUSAGE_WRITEONLY, 0, D3DPOOL_MANAGED, &pVB, nullptr);
+    if (FAILED(createHr) || !pVB) {
+        WriteLog("[TANGENT_VB_CREATE_FAIL] geom=%p verts=%u hr=0x%08X", geom, numVerts, (unsigned int)createHr);
         return nullptr;
     }
     void* pLocked = nullptr;
-    if (SUCCEEDED(pVB->Lock(0, 0, &pLocked, 0))) {
-        memcpy(pLocked, outTangents.data(), numVerts * sizeof(D3DXVECTOR4));
-        pVB->Unlock();
+    HRESULT lockHr = pVB->Lock(0, 0, &pLocked, 0);
+    if (FAILED(lockHr) || !pLocked) {
+        WriteLog("[TANGENT_VB_LOCK_FAIL] geom=%p verts=%u hr=0x%08X", geom, numVerts, (unsigned int)lockHr);
+        pVB->Release();
+        return nullptr;
+    }
+    memcpy(pLocked, outTangents.data(), numVerts * sizeof(D3DXVECTOR4));
+    HRESULT unlockHr = pVB->Unlock();
+    if (FAILED(unlockHr)) {
+        WriteLog("[TANGENT_VB_UNLOCK_FAIL] geom=%p verts=%u hr=0x%08X", geom, numVerts, (unsigned int)unlockHr);
+        pVB->Release();
+        return nullptr;
     }
 
     std::vector<D3DVERTEXELEMENT9> elems(32);
@@ -117,12 +131,15 @@ inline GeometryTangentData* GetOrCreateGeometryTangents(IDirect3DDevice9* device
     newElems.push_back(endElem);
 
     IDirect3DVertexDeclaration9* pNewDecl = nullptr;
-    if (FAILED(device->CreateVertexDeclaration(newElems.data(), &pNewDecl))) {
+    HRESULT declHr = device->CreateVertexDeclaration(newElems.data(), &pNewDecl);
+    if (FAILED(declHr) || !pNewDecl) {
+        WriteLog("[TANGENT_DECL_CREATE_FAIL] geom=%p verts=%u hr=0x%08X declElements=%u", geom, numVerts, (unsigned int)declHr, (unsigned int)newElems.size());
         pVB->Release();
         return nullptr;
     }
 
     GeometryTangentData data = { pVB, pNewDecl, numVerts };
     g_TangentCache[geom] = data;
+    WriteLog("[TANGENT_CREATED] geom=%p verts=%u tris=%u vb=%p decl=%p", geom, numVerts, numTris, pVB, pNewDecl);
     return &g_TangentCache[geom];
 }

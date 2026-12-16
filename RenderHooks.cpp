@@ -131,29 +131,40 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
             }
         }
 
-        // Material-routing diagnostics: capped to avoid flooding the log.
-        static unsigned int s_MaterialRouteLogCount = 0;
-        if (found && s_MaterialRouteLogCount < 500) {
-            ++s_MaterialRouteLogCount;
+        // Full-pipeline diagnostics: log every unique RpMaterial once, without a global first-N cutoff.
+        static std::unordered_set<RpMaterial*> s_LoggedRouteMaterials;
+        if (found && matched.material && s_LoggedRouteMaterials.insert(matched.material).second) {
             const char* baseName = (matched.baseRwTex && matched.baseRwTex->name[0]) ? matched.baseRwTex->name : "<unnamed>";
             const char* palName = (matched.paletteRwTex && matched.paletteRwTex->name[0]) ? matched.paletteRwTex->name : "<none>";
             const char* route = "ORIGINAL_OR_UNHANDLED";
             switch (matched.decalType) {
-            case GTAV_MAT_DEFAULT: route = g_pDefaultPS ? "DEFAULT_PS" : "DEFAULT_PS_MISSING"; break;
-            case GTAV_MAT_DECAL_ALPHA: route = g_pDecalAlphaPS ? "DECAL_ALPHA_PS" : "DECAL_ALPHA_PS_MISSING"; break;
-            case GTAV_MAT_DECAL_DIRT: route = g_pDecalMultiplyPS ? "DECAL_DIRT_PS" : "DECAL_DIRT_FALLBACK"; break;
-            case GTAV_MAT_TERRAIN_4LYR: route = (g_pTerrainBlendPS && g_pTerrainVS) ? "TERRAIN_4LYR" : "TERRAIN_SHADER_MISSING"; break;
-            case GTAV_MAT_CUTOUT: route = g_pCutoutPS ? "CUTOUT_PS" : "CUTOUT_PS_MISSING"; break;
+            case GTAV_MAT_DEFAULT: route = g_pDefaultPS ? "DEFAULT_PS_CANDIDATE" : "DEFAULT_PS_MISSING"; break;
+            case GTAV_MAT_DECAL_ALPHA: route = g_pDecalAlphaPS ? "DECAL_ALPHA_PS_CANDIDATE" : "DECAL_ALPHA_PS_MISSING"; break;
+            case GTAV_MAT_DECAL_DIRT: route = g_pDecalMultiplyPS ? "DECAL_DIRT_PS_CANDIDATE" : "DECAL_DIRT_FALLBACK"; break;
+            case GTAV_MAT_TERRAIN_4LYR: route = (g_pTerrainBlendPS && g_pTerrainVS) ? "TERRAIN_4LYR_CANDIDATE" : "TERRAIN_SHADER_MISSING"; break;
+            case GTAV_MAT_CUTOUT: route = g_pCutoutPS ? "CUTOUT_PS_CANDIDATE" : "CUTOUT_PS_MISSING"; break;
             case GTAV_MAT_NORMAL_SPEC:
             case GTAV_MAT_NORMAL_DECAL: route = (g_pNormalSpecPS && g_pNormalVS) ? "NORMAL_SPEC_CANDIDATE" : "NORMAL_SPEC_SHADER_MISSING"; break;
-            case GTAV_MAT_CABLE: route = (g_pCablePS && g_pCableVS) ? "CABLE" : "CABLE_SHADER_MISSING"; break;
-            case GTAV_MAT_TREES: route = (g_pTreesPS && g_pTreesVS) ? "TREES" : "TREES_FALLBACK"; break;
+            case GTAV_MAT_CABLE: route = (g_pCablePS && g_pCableVS) ? "CABLE_CANDIDATE" : "CABLE_SHADER_MISSING"; break;
+            case GTAV_MAT_TREES: route = (g_pTreesPS && g_pTreesVS) ? "TREES_CANDIDATE" : "TREES_FALLBACK"; break;
             default: break;
             }
-            WriteLog("[MAT_ROUTE #%u] geom=%p mesh=%d start=%u prims=%u type=%u flags=0x%08X base=%s pal=%s palD3D=%p baseD3D=%p route=%s",
-                s_MaterialRouteLogCount, g_pCurrentGeometry, matched.meshIndex,
-                startIndex, primCount, matched.decalType, matched.flags,
-                baseName, palName, matched.paletteD3DTex, matched.baseD3DTex, route);
+            IDirect3DPixelShader9* livePS = nullptr;
+            IDirect3DVertexShader9* liveVS = nullptr;
+            device->GetPixelShader(&livePS);
+            device->GetVertexShader(&liveVS);
+            D3DSURFACE_DESC palDesc;
+            memset(&palDesc, 0, sizeof(palDesc));
+            HRESULT palDescHr = E_FAIL;
+            if (matched.paletteD3DTex && matched.paletteD3DTex->GetType() == D3DRTYPE_TEXTURE)
+                palDescHr = ((IDirect3DTexture9*)matched.paletteD3DTex)->GetLevelDesc(0, &palDesc);
+            WriteLog("[MAT_ROUTE] mat=%p geom=%p mesh=%d start=%u prims=%u base=%s type=%u flags=0x%08X routeCandidate=%s tintSelector=%.6f baseTex=%p palName=%s palTex=%p palDescHR=0x%08X palSize=%ux%u palFmt=%u prePS=%p preVS=%p",
+                matched.material, g_pCurrentGeometry, matched.meshIndex, startIndex, primCount,
+                baseName, matched.decalType, matched.flags, route, matched.params.tintSelector,
+                matched.baseD3DTex, palName, matched.paletteD3DTex, (unsigned int)palDescHr,
+                palDesc.Width, palDesc.Height, (unsigned int)palDesc.Format, livePS, liveVS);
+            if (livePS) livePS->Release();
+            if (liveVS) liveVS->Release();
         }
 
         // Ýòàï 4. Äèàãíîñòè÷åñêîå ëîãèðîâàíèå DrawIndexedPrimitive äëÿ prop_dumpster_02b
@@ -642,6 +653,32 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
                 device->SetSamplerState(3, D3DSAMP_MINFILTER, D3DTEXF_POINT);
                 device->SetSamplerState(3, D3DSAMP_MAGFILTER, D3DTEXF_POINT);
                 device->SetSamplerState(3, D3DSAMP_MIPFILTER, D3DTEXF_NONE);
+                IDirect3DPixelShader9* activePS = nullptr;
+                IDirect3DVertexShader9* activeVS = nullptr;
+                IDirect3DBaseTexture9* activeTex0 = nullptr;
+                IDirect3DBaseTexture9* activeTex1 = nullptr;
+                IDirect3DBaseTexture9* activeTex2 = nullptr;
+                IDirect3DBaseTexture9* activeTex3 = nullptr;
+                IDirect3DBaseTexture9* activeTex4 = nullptr;
+                device->GetPixelShader(&activePS);
+                device->GetVertexShader(&activeVS);
+                device->GetTexture(0, &activeTex0);
+                device->GetTexture(1, &activeTex1);
+                device->GetTexture(2, &activeTex2);
+                device->GetTexture(3, &activeTex3);
+                device->GetTexture(4, &activeTex4);
+                WriteLog("[MAT_ACTIVE_NORMAL] mat=%p geom=%p mesh=%d base=%s tanVB=%p tanDecl=%p tintSelector=%.6f flags=0x%08X PS=%p VS=%p tex0=%p tex1=%p tex2=%p tex3=%p tex4=%p",
+                    matched.material, g_pCurrentGeometry, matched.meshIndex,
+                    (matched.baseRwTex && matched.baseRwTex->name[0]) ? matched.baseRwTex->name : "<unnamed>",
+                    tanData->pTangentVB, tanData->pDecl, matched.params.tintSelector, matched.flags,
+                    activePS, activeVS, activeTex0, activeTex1, activeTex2, activeTex3, activeTex4);
+                if (activePS) activePS->Release();
+                if (activeVS) activeVS->Release();
+                if (activeTex0) activeTex0->Release();
+                if (activeTex1) activeTex1->Release();
+                if (activeTex2) activeTex2->Release();
+                if (activeTex3) activeTex3->Release();
+                if (activeTex4) activeTex4->Release();
                 HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
                 device->SetSamplerState(3, D3DSAMP_MINFILTER, prevMin3);
                 device->SetSamplerState(3, D3DSAMP_MAGFILTER, prevMag3);
@@ -677,6 +714,14 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
                 device->SetPixelShader(prevPS);
                 if (prevPS) prevPS->Release();
                 return hr;
+            }
+            else {
+                WriteLog("[MAT_TANGENT_FAIL] mat=%p geom=%p mesh=%d base=%s type=%u flags=0x%08X decl=%p numVerts=%u numTris=%u",
+                    matched.material, g_pCurrentGeometry, matched.meshIndex,
+                    (matched.baseRwTex && matched.baseRwTex->name[0]) ? matched.baseRwTex->name : "<unnamed>",
+                    matched.decalType, matched.flags, prevDecl,
+                    g_pCurrentGeometry ? g_pCurrentGeometry->numVertices : 0,
+                    g_pCurrentGeometry ? g_pCurrentGeometry->numTriangles : 0);
             }
             if (prevDecl) prevDecl->Release();
         }
@@ -861,6 +906,8 @@ static void __cdecl Hooked_RwD3D9DefaultRenderCallBack(RwResEntry* repEntry, voi
                     if (!mat || IsBadReadPtr(mat, sizeof(RpMaterial))) continue;
 
                     ActiveShaderEntry entry = BuildShaderEntryForMaterial(mat);
+                    if (entry.baseRwTex && _stricmp(entry.baseRwTex->name, "prop_dumpster_02_tintb") == 0)
+                        isDumpster = true;
                     const CEntityVisualParams* entParams = GetCurrentRenderingEntityParams();
                     if (entry.paletteD3DTex) {
                         D3DSURFACE_DESC palDesc;
