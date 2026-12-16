@@ -5,19 +5,20 @@
 #include <d3d9.h>
 #include <vector>
 #include <cstring>
+#include <unordered_set>
 #include "TangentGenerator.h"
 #include <d3dx9.h>
 #include "CTxdStore.h" 
 #include "EntityVisuals.h"
 
-// Этап 1. Точные 32-битные структуры RenderWare 3.6 без зависимости от заголовков plugin-sdk
+// ГќГІГ ГЇ 1. Г’Г®Г·Г­Г»ГҐ 32-ГЎГЁГІГ­Г»ГҐ Г±ГІГ°ГіГЄГІГіГ°Г» RenderWare 3.6 ГЎГҐГ§ Г§Г ГўГЁГ±ГЁГ¬Г®Г±ГІГЁ Г®ГІ Г§Г ГЈГ®Г«Г®ГўГЄГ®Гў plugin-sdk
 #pragma pack(push, 1)
 struct RwMeshHeaderRaw {
     RwUInt32 flags;              // 0 = TriangleList, 1 = TriStrip
     RwUInt16 numMeshes;
     RwUInt16 pad;
     RwUInt32 totalIndicesInMesh;
-    RwUInt32 firstMeshOffset;    // 0 в GTA SA 1.0 US
+    RwUInt32 firstMeshOffset;    // 0 Гў GTA SA 1.0 US
 };
 static_assert(sizeof(RwMeshHeaderRaw) == 16, "RwMeshHeaderRaw must be 16 bytes");
 
@@ -91,7 +92,7 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
 
         bool found = false;
 
-        // Этап 3. Если у текущей геометрии прочитан RpMeshHeader — ищем ТОЛЬКО по (expectedStartIndex, expectedPrimCount)
+        // ГќГІГ ГЇ 3. Г…Г±Г«ГЁ Гі ГІГҐГЄГіГ№ГҐГ© ГЈГҐГ®Г¬ГҐГІГ°ГЁГЁ ГЇГ°Г®Г·ГЁГІГ Г­ RpMeshHeader вЂ” ГЁГ№ГҐГ¬ Г’ГЋГ‹ГњГЉГЋ ГЇГ® (expectedStartIndex, expectedPrimCount)
         if (g_bCurrentGeometryHasMeshHeader) {
             for (size_t i = 0; i < g_ActiveShaders.size(); i++) {
                 const ActiveShaderEntry& ent = g_ActiveShaders[i];
@@ -105,7 +106,7 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
             }
         }
         else if (currentTex) {
-            // Фоллбэк по базовой текстуре сохраняется только для геометрий без RpMeshHeader
+            // Г”Г®Г«Г«ГЎГЅГЄ ГЇГ® ГЎГ Г§Г®ГўГ®Г© ГІГҐГЄГ±ГІГіГ°ГҐ Г±Г®ГµГ°Г Г­ГїГҐГІГ±Гї ГІГ®Г«ГјГЄГ® Г¤Г«Гї ГЈГҐГ®Г¬ГҐГІГ°ГЁГ© ГЎГҐГ§ RpMeshHeader
             for (size_t i = 0; i < g_ActiveShaders.size(); i++) {
                 const ActiveShaderEntry& ent = g_ActiveShaders[i];
                 IDirect3DBaseTexture9* liveBase = GetLiveD3DTex(ent.baseRwTex, ent.baseD3DTex);
@@ -130,7 +131,32 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
             }
         }
 
-        // Этап 4. Диагностическое логирование DrawIndexedPrimitive для prop_dumpster_02b
+        // Material-routing diagnostics: capped to avoid flooding the log.
+        static unsigned int s_MaterialRouteLogCount = 0;
+        if (found && s_MaterialRouteLogCount < 500) {
+            ++s_MaterialRouteLogCount;
+            const char* baseName = (matched.baseRwTex && matched.baseRwTex->name[0]) ? matched.baseRwTex->name : "<unnamed>";
+            const char* palName = (matched.paletteRwTex && matched.paletteRwTex->name[0]) ? matched.paletteRwTex->name : "<none>";
+            const char* route = "ORIGINAL_OR_UNHANDLED";
+            switch (matched.decalType) {
+            case GTAV_MAT_DEFAULT: route = g_pDefaultPS ? "DEFAULT_PS" : "DEFAULT_PS_MISSING"; break;
+            case GTAV_MAT_DECAL_ALPHA: route = g_pDecalAlphaPS ? "DECAL_ALPHA_PS" : "DECAL_ALPHA_PS_MISSING"; break;
+            case GTAV_MAT_DECAL_DIRT: route = g_pDecalMultiplyPS ? "DECAL_DIRT_PS" : "DECAL_DIRT_FALLBACK"; break;
+            case GTAV_MAT_TERRAIN_4LYR: route = (g_pTerrainBlendPS && g_pTerrainVS) ? "TERRAIN_4LYR" : "TERRAIN_SHADER_MISSING"; break;
+            case GTAV_MAT_CUTOUT: route = g_pCutoutPS ? "CUTOUT_PS" : "CUTOUT_PS_MISSING"; break;
+            case GTAV_MAT_NORMAL_SPEC:
+            case GTAV_MAT_NORMAL_DECAL: route = (g_pNormalSpecPS && g_pNormalVS) ? "NORMAL_SPEC_CANDIDATE" : "NORMAL_SPEC_SHADER_MISSING"; break;
+            case GTAV_MAT_CABLE: route = (g_pCablePS && g_pCableVS) ? "CABLE" : "CABLE_SHADER_MISSING"; break;
+            case GTAV_MAT_TREES: route = (g_pTreesPS && g_pTreesVS) ? "TREES" : "TREES_FALLBACK"; break;
+            default: break;
+            }
+            WriteLog("[MAT_ROUTE #%u] geom=%p mesh=%d start=%u prims=%u type=%u flags=0x%08X base=%s pal=%s palD3D=%p baseD3D=%p route=%s",
+                s_MaterialRouteLogCount, g_pCurrentGeometry, matched.meshIndex,
+                startIndex, primCount, matched.decalType, matched.flags,
+                baseName, palName, matched.paletteD3DTex, matched.baseD3DTex, route);
+        }
+
+        // ГќГІГ ГЇ 4. Г„ГЁГ ГЈГ­Г®Г±ГІГЁГ·ГҐГ±ГЄГ®ГҐ Г«Г®ГЈГЁГ°Г®ГўГ Г­ГЁГҐ DrawIndexedPrimitive Г¤Г«Гї prop_dumpster_02b
         static int s_LogDipCount = 0;
         if (g_bIsDumpsterDebugTarget && s_LogDipCount < 40) {
             s_LogDipCount++;
@@ -152,7 +178,7 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
             return g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
         }
 
-        // РЕЖИМ 3: 4-СЛОЙНЫЙ БЛЕНДИНГ ЗЕМЛИ / АСФАЛЬТА
+        // ГђГ…Г†Г€ГЊ 3: 4-Г‘Г‹ГЋГ‰ГЌГ›Г‰ ГЃГ‹Г…ГЌГ„Г€ГЌГѓ Г‡Г…ГЊГ‹Г€ / ГЂГ‘Г”ГЂГ‹ГњГ’ГЂ
         if (matched.decalType == GTAV_MAT_TERRAIN_4LYR && g_pTerrainBlendPS && g_pTerrainVS && g_pCurrentGeometry) {
             IDirect3DVertexDeclaration9* prevDecl = nullptr;
             device->GetVertexDeclaration(&prevDecl);
@@ -263,7 +289,7 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
             }
             if (prevDecl) prevDecl->Release();
         }
-        // РЕЖИМ 4: CUTOUT
+        // ГђГ…Г†Г€ГЊ 4: CUTOUT
         if (matched.decalType == GTAV_MAT_CUTOUT) {
             IDirect3DPixelShader9* prevPS = nullptr;
             DWORD prevAlphaTest = 0, prevAlphaFunc = 0, prevAlphaRef = 0, prevCull = 0, prevZWrite = 0;
@@ -289,7 +315,7 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
             if (prevPS) prevPS->Release();
             return hr;
         }
-        // РЕЖИМЫ 1 и 2: ДЕКАЛИ (Alpha и Multiply)
+        // ГђГ…Г†Г€ГЊГ› 1 ГЁ 2: Г„Г…ГЉГЂГ‹Г€ (Alpha ГЁ Multiply)
         if (matched.decalType == GTAV_MAT_DECAL_ALPHA || matched.decalType == GTAV_MAT_DECAL_DIRT) {
             IDirect3DPixelShader9* prevPS = nullptr;
             DWORD prevAlphaBlend = 0, prevSrcBlend = 0, prevDestBlend = 0, prevZWrite = 0, prevAlphaTest = 0, prevCull = 0;
@@ -349,7 +375,7 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
             if (prevPS) prevPS->Release();
             return hr;
         }
-        // РЕЖИМ 0: СТАНДАРТНЫЕ МАТЕРИАЛЫ GTA V (включая default_tnt.sps)
+        // ГђГ…Г†Г€ГЊ 0: Г‘Г’ГЂГЌГ„ГЂГђГ’ГЌГ›Г… ГЊГЂГ’Г…ГђГ€ГЂГ‹Г› GTA V (ГўГЄГ«ГѕГ·Г Гї default_tnt.sps)
         if (matched.decalType == 0 && matched.baseD3DTex && g_pDefaultPS) {
             IDirect3DPixelShader9* prevPS = nullptr;
             IDirect3DBaseTexture9* prevTex3 = nullptr;
@@ -387,7 +413,7 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
             if (prevPS) prevPS->Release();
             return hr;
         }
-        // РЕЖИМ 7: ПРОВОДА ЛЭП (cable.sps)
+        // ГђГ…Г†Г€ГЊ 7: ГЏГђГЋГ‚ГЋГ„ГЂ Г‹ГќГЏ (cable.sps)
         if (matched.decalType == GTAV_MAT_CABLE && g_pCableVS && g_pCablePS) {
             IDirect3DPixelShader9* prevPS = nullptr;
             IDirect3DVertexShader9* prevVS = nullptr;
@@ -429,7 +455,7 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
             if (prevPS) prevPS->Release();
             return hr;
         }
-        // РЕЖИМ 8: ДЕРЕВЬЯ И ЛИСТВА (trees*.sps)
+        // ГђГ…Г†Г€ГЊ 8: Г„Г…ГђГ…Г‚ГњГџ Г€ Г‹Г€Г‘Г’Г‚ГЂ (trees*.sps)
         if (matched.decalType == GTAV_MAT_TREES) {
             IDirect3DPixelShader9* prevPS = nullptr;
             IDirect3DVertexShader9* prevVS = nullptr;
@@ -499,7 +525,7 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
             if (prevPS) prevPS->Release();
             return hr;
         }
-        // РЕЖИМ 5: NORMAL MAP + SPECULAR + NORMAL DECAL + DETAIL
+        // ГђГ…Г†Г€ГЊ 5: NORMAL MAP + SPECULAR + NORMAL DECAL + DETAIL
         if ((matched.decalType == GTAV_MAT_NORMAL_SPEC || matched.decalType == GTAV_MAT_NORMAL_DECAL) &&
             g_pNormalSpecPS && g_pNormalVS && g_pCurrentGeometry) {
             IDirect3DVertexDeclaration9* prevDecl = nullptr;
@@ -787,6 +813,17 @@ static ActiveShaderEntry BuildShaderEntryForMaterial(RpMaterial* mat) {
             entry.paletteD3DTex = *(IDirect3DBaseTexture9**)((BYTE*)mData->paletteRwTexture->raster + sizeof(RwRaster));
         }
     }
+
+    // Log each RpMaterial once, including failed palette lookup.
+    static std::unordered_set<RpMaterial*> s_LoggedMaterials;
+    if (s_LoggedMaterials.size() < 256 && s_LoggedMaterials.insert(mat).second) {
+        const char* baseName = (mat->texture && mat->texture->name[0]) ? mat->texture->name : "<unnamed>";
+        const char* palName = (entry.paletteRwTex && entry.paletteRwTex->name[0]) ? entry.paletteRwTex->name :
+            ((mData && mData->paletteTexName[0]) ? mData->paletteTexName : "<none>");
+        WriteLog("[MAT_LOAD] mat=%p type=%u flags=0x%08X base=%s baseD3D=%p palName=%s palRW=%p palD3D=%p",
+            mat, entry.decalType, entry.flags, baseName, entry.baseD3DTex,
+            palName, entry.paletteRwTex, entry.paletteD3DTex);
+    }
     return entry;
 }
 
@@ -833,7 +870,7 @@ static void __cdecl Hooked_RwD3D9DefaultRenderCallBack(RwResEntry* repEntry, voi
                         }
                         uint32_t palHeight = (palDesc.Height > 0) ? palDesc.Height : 16;
                         uint32_t tintIdx = entParams ? entParams->tintValue : 0;
-                        float rowY = (float)(tintIdx * 4) + 0.5f;
+                        float rowY = (float)tintIdx + 0.5f;
                         if (rowY >= (float)palHeight) rowY = (float)palHeight - 0.5f;
                         entry.params.tintSelector = rowY / (float)palHeight;
                     }
