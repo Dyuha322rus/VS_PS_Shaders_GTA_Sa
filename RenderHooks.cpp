@@ -284,10 +284,9 @@ static void LogIndexedTintBuffer(
     void* vertexData = nullptr;
     HRESULT lockVbHr = E_FAIL;
     if (vertexBuffer && SUCCEEDED(vbDescHr) && stride >= 28u) {
-        unsigned long long firstByte = (unsigned long long)streamOffset +
-            (unsigned long long)baseVertexIndex * stride + 24u;
-        unsigned long long lastByte = firstByte;
-        bool rangeValid = firstByte <= vbDesc.Size;
+        unsigned long long firstByte = 0;
+        unsigned long long lastByte = 0;
+        bool rangeValid = true;
         const unsigned char* rawIndices = (const unsigned char*)indexData;
         unsigned int minEffective = UINT_MAX, maxEffective = 0;
         for (UINT i = 0; i < sampleCount; ++i) {
@@ -593,9 +592,7 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
                 device->SetVertexShader(g_pTerrainVS);
                 device->SetPixelShader(g_pTerrainBlendPS);
                 LogActivePipelineState("BEFORE_DRAW", device, matched, g_pCurrentGeometry, startIndex, primCount);
-                LogIndexedTintBuffer(device, matched.material, g_pCurrentGeometry, matched.meshIndex,
-                    Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
-                HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
+HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
                 for (int s = 1; s <= 9; s++) {
                     device->SetTexture(s, prevTex[s - 1]);
                     if (prevTex[s - 1]) prevTex[s - 1]->Release();
@@ -984,6 +981,14 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
                 device->SetSamplerState(3, D3DSAMP_MINFILTER, D3DTEXF_POINT);
                 device->SetSamplerState(3, D3DSAMP_MAGFILTER, D3DTEXF_POINT);
                 device->SetSamplerState(3, D3DSAMP_MIPFILTER, D3DTEXF_NONE);
+                device->GetSamplerState(3, D3DSAMP_ADDRESSU, &diagAddrU);
+                device->GetSamplerState(3, D3DSAMP_ADDRESSV, &diagAddrV);
+                device->GetSamplerState(3, D3DSAMP_MINFILTER, &diagMin);
+                device->GetSamplerState(3, D3DSAMP_MAGFILTER, &diagMag);
+                device->GetSamplerState(3, D3DSAMP_MIPFILTER, &diagMip);
+                WriteLog("[TINT_GPU_SAMPLER_ACTIVE] mat=%p geom=%p mesh=%d addrU=%u addrV=%u min=%u mag=%u mip=%u",
+                    matched.material, g_pCurrentGeometry, matched.meshIndex,
+                    diagAddrU, diagAddrV, diagMin, diagMag, diagMip);
                 IDirect3DPixelShader9* activePS = nullptr;
                 IDirect3DVertexShader9* activeVS = nullptr;
                 IDirect3DBaseTexture9* activeTex0 = nullptr;
@@ -1016,6 +1021,8 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
                 if (activeTex3) activeTex3->Release();
                 if (activeTex4) activeTex4->Release();
                 LogActivePipelineState("BEFORE_DRAW", device, matched, g_pCurrentGeometry, startIndex, primCount);
+                LogIndexedTintBuffer(device, matched.material, g_pCurrentGeometry, matched.meshIndex,
+                    Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
                 HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
                 static std::unordered_set<size_t> s_LoggedDrawResults;
                 size_t resultKey = ((size_t)matched.material >> 4) ^ ((size_t)g_pCurrentGeometry >> 7) ^
