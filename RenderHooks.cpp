@@ -131,21 +131,6 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
         }
 
         // Ýòàï 4. Äèàãíîñòè÷åñêîå ëîãèðîâàíèå DrawIndexedPrimitive äëÿ prop_dumpster_02b
-        static int s_LogDipCount = 0;
-        if (g_bIsDumpsterDebugTarget && s_LogDipCount < 40) {
-            s_LogDipCount++;
-            const char* palName = (found && matched.paletteRwTex && matched.paletteRwTex->name) ? matched.paletteRwTex->name : "none";
-            if (found) {
-                WriteLog("[DUMPSTER DIP #%d] geom=0x%p startIdx=%u prims=%u -> MATCH meshIdx=%d dType=%u pal=[%s]",
-                    s_LogDipCount, g_pCurrentGeometry, startIndex, primCount,
-                    matched.meshIndex, matched.decalType, palName);
-            }
-            else {
-                WriteLog("[DUMPSTER DIP #%d] geom=0x%p startIdx=%u prims=%u -> NO MATCH",
-                    s_LogDipCount, g_pCurrentGeometry, startIndex, primCount);
-            }
-        }
-
         if (currentTex) currentTex->Release();
 
         if (!found) {
