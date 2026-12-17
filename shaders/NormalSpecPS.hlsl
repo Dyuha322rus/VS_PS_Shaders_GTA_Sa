@@ -51,7 +51,8 @@ float4 main(PS_INPUT input) : COLOR
 	float palV = saturate(g_Flags.w);
 
         float3 palSample = tex2Dlod(texPalette, float4(palU, palV, 0.0f, 0.0f)).rgb;
-        return float4(saturate(palSample), diffTex.a); // TEMP PALETTE SAMPLE TEST
+        float rowIndex = floor(palV * 16.0f) / 15.0f;
+        return float4(input.vertColor.b, rowIndex, 0.0f, diffTex.a); // TEMP TINT INPUT TEST
 
         if (g_DecalMode.x > 0.5f) {
             baseColor = diffTex.rgb * palSample;
