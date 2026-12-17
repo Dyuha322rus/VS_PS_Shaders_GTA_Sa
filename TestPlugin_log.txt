@@ -1,0 +1,855 @@
+=== GTAV Decal & Terrain Pipeline Started ===
+[OK] Hooked CFileLoader::LoadLine at 0x536F80 (5 bytes alt)
+[DIAG 0x563220] 56 8B 74 24 08 8B 46 18
+[OK] Hooked CWorld::Add at 0x563220 (5 bytes)
+[OK] RpMaterial plugin registered at offset 80
+[OK] Hooked entity vtable 0x008585C8 slot[18] (orig=0x00534310)
+[OK] Hooked entity vtable 0x0086D168 slot[18] (orig=0x005E7680)
+[MAT_LOAD_NO_BASE] mat=0450E10C type=0 flags=0x00000000 texture=00000000 raster=00000000 palName=<none>
+[MAT_LOAD] mat=13C38B00 type=0 flags=0x00000014 base=sc1_01_empty baseD3D=14FDC7A0 palName=sc1_01_bb_empty_pal palRW=13BFF01C palD3D=14FDE360
+[OK] DecalAlphaPS loaded from E:\convert\GTA ViSA\scripts\shaders\DecalAlphaPS.hlsl
+[OK] DecalMultiplyPS loaded from E:\convert\GTA ViSA\scripts\shaders\DecalMultiplyPS.hlsl
+[OK] TerrainVS loaded from E:\convert\GTA ViSA\scripts\shaders\TerrainVS.hlsl
+[OK] TerrainBlendPS loaded from E:\convert\GTA ViSA\scripts\shaders\TerrainBlendPS.hlsl
+[OK] NormalVS loaded from E:\convert\GTA ViSA\scripts\shaders\NormalVS.hlsl
+[OK] NormalSpecPS loaded from E:\convert\GTA ViSA\scripts\shaders\NormalSpecPS.hlsl
+[OK] CutoutPS loaded from E:\convert\GTA ViSA\scripts\shaders\CutoutPS.hlsl
+[OK] DefaultPS loaded from E:\convert\GTA ViSA\scripts\shaders\DefaultPS.hlsl
+[OK] CablePS loaded from E:\convert\GTA ViSA\scripts\shaders\CablePS.hlsl
+[OK] CableVS loaded from E:\convert\GTA ViSA\scripts\shaders\CableVS.hlsl
+[OK] TreesPS loaded from E:\convert\GTA ViSA\scripts\shaders\TreesPS.hlsl
+[OK] TreesVS loaded from E:\convert\GTA ViSA\scripts\shaders\TreesVS.hlsl
+[MAT_ROUTE] mat=13C38B00 geom=13C02D28 mesh=0 start=0 prims=2 base=sc1_01_empty type=0 flags=0x00000014 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.031250 baseTex=14FDC7A0 palName=sc1_01_bb_empty_pal palTex=14FDE360 palDescHR=0x00000000 palSize=64x16 palFmt=21 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C38B00 geom=13C02D28 mesh=0 start=0 prims=2 type=0 flags=0x00000014 tint=0.031250 PS=0F4755A0 VS=00000000 tex0=14FDC7A0 tex1=00000000 tex2=00000000 tex3=14FDE360 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD] mat=13C38A58 type=7 flags=0x00000000 base=cable baseD3D=14FDCB00 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C38A58 geom=13ACB168 mesh=0 start=0 prims=12 base=cable type=7 flags=0x00000000 routeCandidate=CABLE_CANDIDATE tintSelector=0.000000 baseTex=14FDCB00 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C38A58 geom=13ACB168 mesh=0 start=0 prims=12 type=7 flags=0x00000000 tint=0.000000 PS=0F475320 VS=15142BC0 tex0=14FDCB00 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_LOAD] mat=13C38C50 type=0 flags=0x00000000 base=sc1_03_rsn_ns_bboard_0001 baseD3D=14FDC9E0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C38C50 geom=13C02F68 mesh=0 start=0 prims=2 base=sc1_03_rsn_ns_bboard_0001 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=14FDC9E0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C38C50 geom=13C02F68 mesh=0 start=0 prims=2 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=14FDC9E0 tex1=00000000 tex2=00000000 tex3=14FDC9E0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD] mat=13C38CF8 type=7 flags=0x00000000 base=cable baseD3D=14FDCB00 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C38CF8 geom=13ACACA0 mesh=0 start=0 prims=12 base=cable type=7 flags=0x00000000 routeCandidate=CABLE_CANDIDATE tintSelector=0.000000 baseTex=14FDCB00 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C38CF8 geom=13ACACA0 mesh=0 start=0 prims=12 type=7 flags=0x00000000 tint=0.000000 PS=0F475320 VS=15142BC0 tex0=14FDCB00 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_LOAD] mat=13C38BA8 type=7 flags=0x00000000 base=cable baseD3D=14FDCB00 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C38BA8 geom=13ACA970 mesh=0 start=0 prims=12 base=cable type=7 flags=0x00000000 routeCandidate=CABLE_CANDIDATE tintSelector=0.000000 baseTex=14FDCB00 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C38BA8 geom=13ACA970 mesh=0 start=0 prims=12 type=7 flags=0x00000000 tint=0.000000 PS=0F475320 VS=15142BC0 tex0=14FDCB00 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_LOAD] mat=13C392E0 type=1 flags=0x00000014 base=os_rnbj_bvwalloverlay_0002 baseD3D=14FDD440 palName=sc1_01_det__02a_pal palRW=13BFF694 palD3D=15143300
+[MAT_LOAD] mat=13C39334 type=1 flags=0x00000000 base=19037777 baseD3D=14FDD7C0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C39388 type=1 flags=0x00000000 base=1170EC5D baseD3D=14FDDEC0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C393DC type=1 flags=0x00000000 base=os_rnbj_bvwalloverlay_0002 baseD3D=14FDD440 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C39430 type=1 flags=0x00000000 base=49194103 baseD3D=14FDD0E0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C39484 type=1 flags=0x00000000 base=55D0D7E baseD3D=14FDE480 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C392E0 geom=13C62538 mesh=0 start=0 prims=596 base=os_rnbj_bvwalloverlay_0002 type=1 flags=0x00000014 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.031250 baseTex=14FDD440 palName=sc1_01_det__02a_pal palTex=15143300 palDescHR=0x00000000 palSize=64x16 palFmt=21 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C392E0 geom=13C62538 mesh=0 start=0 prims=596 type=1 flags=0x00000014 tint=0.031250 PS=0F475280 VS=00000000 tex0=14FDD440 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[MAT_ROUTE] mat=13C39334 geom=13C62538 mesh=1 start=1788 prims=56 base=19037777 type=1 flags=0x00000000 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.000000 baseTex=14FDD7C0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C39334 geom=13C62538 mesh=1 start=1788 prims=56 type=1 flags=0x00000000 tint=0.000000 PS=0F475280 VS=00000000 tex0=14FDD7C0 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[MAT_ROUTE] mat=13C39388 geom=13C62538 mesh=2 start=1956 prims=28 base=1170EC5D type=1 flags=0x00000000 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.000000 baseTex=14FDDEC0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C39388 geom=13C62538 mesh=2 start=1956 prims=28 type=1 flags=0x00000000 tint=0.000000 PS=0F475280 VS=00000000 tex0=14FDDEC0 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[MAT_ROUTE] mat=13C393DC geom=13C62538 mesh=3 start=2040 prims=16 base=os_rnbj_bvwalloverlay_0002 type=1 flags=0x00000000 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.000000 baseTex=14FDD440 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C393DC geom=13C62538 mesh=3 start=2040 prims=16 type=1 flags=0x00000000 tint=0.000000 PS=0F475280 VS=00000000 tex0=14FDD440 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[MAT_ROUTE] mat=13C39430 geom=13C62538 mesh=4 start=2088 prims=101 base=49194103 type=1 flags=0x00000000 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.000000 baseTex=14FDD0E0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C39430 geom=13C62538 mesh=4 start=2088 prims=101 type=1 flags=0x00000000 tint=0.000000 PS=0F475280 VS=00000000 tex0=14FDD0E0 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[MAT_ROUTE] mat=13C39484 geom=13C62538 mesh=5 start=2391 prims=210 base=55D0D7E type=1 flags=0x00000000 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.000000 baseTex=14FDE480 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C39484 geom=13C62538 mesh=5 start=2391 prims=210 type=1 flags=0x00000000 tint=0.000000 PS=0F475280 VS=00000000 tex0=14FDE480 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[MAT_LOAD] mat=13C3952C type=7 flags=0x00000000 base=cable baseD3D=14FDCB00 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3952C geom=13B5C580 mesh=0 start=0 prims=12 base=cable type=7 flags=0x00000000 routeCandidate=CABLE_CANDIDATE tintSelector=0.000000 baseTex=14FDCB00 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3952C geom=13B5C580 mesh=0 start=0 prims=12 type=7 flags=0x00000000 tint=0.000000 PS=0F475320 VS=15142BC0 tex0=14FDCB00 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_LOAD] mat=13C38DA0 type=7 flags=0x00000000 base=cable baseD3D=14FDCB00 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C38DA0 geom=13ACAE38 mesh=0 start=0 prims=12 base=cable type=7 flags=0x00000000 routeCandidate=CABLE_CANDIDATE tintSelector=0.000000 baseTex=14FDCB00 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C38DA0 geom=13ACAE38 mesh=0 start=0 prims=12 type=7 flags=0x00000000 tint=0.000000 PS=0F475320 VS=15142BC0 tex0=14FDCB00 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_LOAD] mat=13C3967C type=7 flags=0x00000000 base=cable baseD3D=14FDCB00 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3967C geom=13B5CBE0 mesh=0 start=0 prims=12 base=cable type=7 flags=0x00000000 routeCandidate=CABLE_CANDIDATE tintSelector=0.000000 baseTex=14FDCB00 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3967C geom=13B5CBE0 mesh=0 start=0 prims=12 type=7 flags=0x00000000 tint=0.000000 PS=0F475320 VS=15142BC0 tex0=14FDCB00 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_LOAD] mat=13C38EF0 type=1 flags=0x00000014 base=os_rnbj_bvwalloverlay_0002 baseD3D=14FDD440 palName=sc1_01_det_02_pal palRW=13BFF524 palD3D=14FDDA20
+[MAT_LOAD] mat=13C38F44 type=1 flags=0x00000000 base=sc1_01_rsn_tapge93 baseD3D=14FDD580 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C38F98 type=1 flags=0x00000000 base=19037777 baseD3D=14FDD7C0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C38FEC type=4 flags=0x00000000 base=bj_weeds01bj_weeds01_a baseD3D=14FDCE80 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C39040 type=6 flags=0x00000001 base=im_walloverlay01 baseD3D=14FDCC40 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C39094 type=1 flags=0x00000000 base=os_rnbj_bvwalloverlay_0002 baseD3D=14FDD440 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C390E8 type=5 flags=0x00000003 base=im_guttering baseD3D=14FDD8E0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3913C type=1 flags=0x00000000 base=55D0D7E baseD3D=14FDE480 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C39190 type=4 flags=0x00000000 base=weedleavesa_1weedleavesa_2a baseD3D=14FDD320 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C391E4 type=1 flags=0x00000000 base=os_rnbj_bvwalloverlay_0002 baseD3D=14FDD440 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C39238 type=4 flags=0x00000000 base=weedylong_1weedylong_1a baseD3D=14FDDD80 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C38EF0 geom=13B37D38 mesh=0 start=0 prims=812 base=os_rnbj_bvwalloverlay_0002 type=1 flags=0x00000014 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.031250 baseTex=14FDD440 palName=sc1_01_det_02_pal palTex=14FDDA20 palDescHR=0x00000000 palSize=64x16 palFmt=21 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C38EF0 geom=13B37D38 mesh=0 start=0 prims=812 type=1 flags=0x00000014 tint=0.031250 PS=0F475280 VS=00000000 tex0=14FDD440 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[MAT_ROUTE] mat=13C38F44 geom=13B37D38 mesh=1 start=2436 prims=14 base=sc1_01_rsn_tapge93 type=1 flags=0x00000000 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.000000 baseTex=14FDD580 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C38F44 geom=13B37D38 mesh=1 start=2436 prims=14 type=1 flags=0x00000000 tint=0.000000 PS=0F475280 VS=00000000 tex0=14FDD580 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[MAT_ROUTE] mat=13C38F98 geom=13B37D38 mesh=2 start=2478 prims=1472 base=19037777 type=1 flags=0x00000000 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.000000 baseTex=14FDD7C0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C38F98 geom=13B37D38 mesh=2 start=2478 prims=1472 type=1 flags=0x00000000 tint=0.000000 PS=0F475280 VS=00000000 tex0=14FDD7C0 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[MAT_ROUTE] mat=13C38FEC geom=13B37D38 mesh=3 start=6894 prims=370 base=bj_weeds01bj_weeds01_a type=4 flags=0x00000000 routeCandidate=CUTOUT_PS_CANDIDATE tintSelector=0.000000 baseTex=14FDCE80 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C38FEC geom=13B37D38 mesh=3 start=6894 prims=370 type=4 flags=0x00000000 tint=0.000000 PS=0F475820 VS=00000000 tex0=14FDCE80 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_ROUTE] mat=13C39040 geom=13B37D38 mesh=4 start=8004 prims=217 base=im_walloverlay01 type=6 flags=0x00000001 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=14FDCC40 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=13B37D38 verts=6215 tris=4951 vb=1541DDA0 decl=1451F580
+[TINT_COLOR0_STATS] mat=13C39040 geom=13B37D38 base=im_walloverlay01 verts=6215 palette=0x0 RGBAmin=19,0,0,255 RGBAmax=238,234,255,255 uniqueB=148 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C39040 geom=13B37D38 firstRGBA=76,76,255,255 76,76,0,255 76,76,0,255 76,76,255,255 76,76,0,255 76,76,0,255 76,76,255,255 76,76,0,255 76,76,255,255 76,76,0,255 76,76,255,255 76,76,0,255 76,76,255,255 76,76,0,255 76,76,255,255 160,160,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C39040 geom=13B37D38 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C39040 geom=13B37D38 decl=1451F580 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C39040 geom=13B37D38 stream0=1541DC40 hr0=0x00000000 offset0=0 stride0=36 stream1=1541DDA0 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C39040 geom=13B37D38 mesh=4 base=im_walloverlay01 tanVB=1541DDA0 tanDecl=1451F580 tintSelector=0.000000 flags=0x00000001 PS=0F4750A0 VS=15140EC0 tex0=14FDCC40 tex1=14FDCD60 tex2=14FDCC40 tex3=14FDCC40 tex4=14FDCC40
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C39040 geom=13B37D38 mesh=4 start=8004 prims=217 type=6 flags=0x00000001 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=14FDCC40 tex1=14FDCD60 tex2=14FDCC40 tex3=14FDCC40 tex4=14FDCC40 blend=1 src=5 dst=6 alphaTest=1 zWrite=0 cull=2
+[MAT_DRAW_RESULT] mat=13C39040 geom=13B37D38 mesh=4 start=8004 prims=217 hr=0x00000000
+[MAT_ROUTE] mat=13C39094 geom=13B37D38 mesh=5 start=8655 prims=976 base=os_rnbj_bvwalloverlay_0002 type=1 flags=0x00000000 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.000000 baseTex=14FDD440 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C39094 geom=13B37D38 mesh=5 start=8655 prims=976 type=1 flags=0x00000000 tint=0.000000 PS=0F475280 VS=00000000 tex0=14FDD440 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[MAT_ROUTE] mat=13C390E8 geom=13B37D38 mesh=6 start=11583 prims=716 base=im_guttering type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=14FDD8E0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=13C390E8 geom=13B37D38 base=im_guttering verts=6215 palette=0x0 RGBAmin=19,0,0,255 RGBAmax=238,234,255,255 uniqueB=148 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C390E8 geom=13B37D38 firstRGBA=76,76,255,255 76,76,0,255 76,76,0,255 76,76,255,255 76,76,0,255 76,76,0,255 76,76,255,255 76,76,0,255 76,76,255,255 76,76,0,255 76,76,255,255 76,76,0,255 76,76,255,255 76,76,0,255 76,76,255,255 160,160,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C390E8 geom=13B37D38 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C390E8 geom=13B37D38 decl=1451F580 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C390E8 geom=13B37D38 stream0=1541DC40 hr0=0x00000000 offset0=0 stride0=36 stream1=1541DDA0 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C390E8 geom=13B37D38 mesh=6 base=im_guttering tanVB=1541DDA0 tanDecl=1451F580 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=14FDD8E0 tex1=14FDE5A0 tex2=14FDDC60 tex3=14FDD8E0 tex4=14FDD8E0
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C390E8 geom=13B37D38 mesh=6 start=11583 prims=716 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=14FDD8E0 tex1=14FDE5A0 tex2=14FDDC60 tex3=14FDD8E0 tex4=14FDD8E0 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C390E8 geom=13B37D38 mesh=6 start=11583 prims=716 hr=0x00000000
+[MAT_ROUTE] mat=13C3913C geom=13B37D38 mesh=7 start=13731 prims=60 base=55D0D7E type=1 flags=0x00000000 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.000000 baseTex=14FDE480 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3913C geom=13B37D38 mesh=7 start=13731 prims=60 type=1 flags=0x00000000 tint=0.000000 PS=0F475280 VS=00000000 tex0=14FDE480 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[MAT_ROUTE] mat=13C39190 geom=13B37D38 mesh=8 start=13911 prims=60 base=weedleavesa_1weedleavesa_2a type=4 flags=0x00000000 routeCandidate=CUTOUT_PS_CANDIDATE tintSelector=0.000000 baseTex=14FDD320 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C39190 geom=13B37D38 mesh=8 start=13911 prims=60 type=4 flags=0x00000000 tint=0.000000 PS=0F475820 VS=00000000 tex0=14FDD320 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_ROUTE] mat=13C391E4 geom=13B37D38 mesh=9 start=14091 prims=242 base=os_rnbj_bvwalloverlay_0002 type=1 flags=0x00000000 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.000000 baseTex=14FDD440 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C391E4 geom=13B37D38 mesh=9 start=14091 prims=242 type=1 flags=0x00000000 tint=0.000000 PS=0F475280 VS=00000000 tex0=14FDD440 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[MAT_ROUTE] mat=13C39238 geom=13B37D38 mesh=10 start=14817 prims=12 base=weedylong_1weedylong_1a type=4 flags=0x00000000 routeCandidate=CUTOUT_PS_CANDIDATE tintSelector=0.000000 baseTex=14FDDD80 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C39238 geom=13B37D38 mesh=10 start=14817 prims=12 type=4 flags=0x00000000 tint=0.000000 PS=0F475820 VS=00000000 tex0=14FDDD80 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_LOAD] mat=13C38E48 type=7 flags=0x00000000 base=cable baseD3D=14FDCB00 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C38E48 geom=13ACAFD0 mesh=0 start=0 prims=12 base=cable type=7 flags=0x00000000 routeCandidate=CABLE_CANDIDATE tintSelector=0.000000 baseTex=14FDCB00 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C38E48 geom=13ACAFD0 mesh=0 start=0 prims=12 type=7 flags=0x00000000 tint=0.000000 PS=0F475320 VS=15142BC0 tex0=14FDCB00 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_LOAD] mat=13C395D4 type=7 flags=0x00000000 base=cable baseD3D=14FDCB00 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C395D4 geom=13B5CF10 mesh=0 start=0 prims=12 base=cable type=7 flags=0x00000000 routeCandidate=CABLE_CANDIDATE tintSelector=0.000000 baseTex=14FDCB00 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C395D4 geom=13B5CF10 mesh=0 start=0 prims=12 type=7 flags=0x00000000 tint=0.000000 PS=0F475320 VS=15142BC0 tex0=14FDCB00 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_LOAD] mat=13C39724 type=7 flags=0x00000000 base=cable baseD3D=14FDCB00 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C39724 geom=13B5B590 mesh=0 start=0 prims=12 base=cable type=7 flags=0x00000000 routeCandidate=CABLE_CANDIDATE tintSelector=0.000000 baseTex=14FDCB00 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C39724 geom=13B5B590 mesh=0 start=0 prims=12 type=7 flags=0x00000000 tint=0.000000 PS=0F475320 VS=15142BC0 tex0=14FDCB00 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_LOAD] mat=13C397CC type=7 flags=0x00000000 base=cable baseD3D=14FDCB00 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C397CC geom=13B5CD78 mesh=0 start=0 prims=12 base=cable type=7 flags=0x00000000 routeCandidate=CABLE_CANDIDATE tintSelector=0.000000 baseTex=14FDCB00 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C397CC geom=13B5CD78 mesh=0 start=0 prims=12 type=7 flags=0x00000000 tint=0.000000 PS=0F475320 VS=15142BC0 tex0=14FDCB00 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_LOAD] mat=13C39874 type=5 flags=0x00000021 base=prop_barrel_02d baseD3D=15144460 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C39874 geom=13B5D0A8 mesh=0 start=0 prims=276 base=prop_barrel_02d type=5 flags=0x00000021 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15144460 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=13B5D0A8 verts=263 tris=276 vb=1541DFC0 decl=154D3A40
+[TINT_COLOR0_STATS] mat=13C39874 geom=13B5D0A8 base=prop_barrel_02d verts=263 palette=0x0 RGBAmin=76,76,76,255 RGBAmax=250,250,250,255 uniqueB=51 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C39874 geom=13B5D0A8 firstRGBA=76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C39874 geom=13B5D0A8 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C39874 geom=13B5D0A8 decl=154D3A40 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C39874 geom=13B5D0A8 stream0=088E10C0 hr0=0x00000000 offset0=0 stride0=36 stream1=1541DFC0 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C39874 geom=13B5D0A8 mesh=0 base=prop_barrel_02d tanVB=1541DFC0 tanDecl=154D3A40 tintSelector=0.000000 flags=0x00000021 PS=0F4750A0 VS=15140EC0 tex0=15144460 tex1=15144580 tex2=15144460 tex3=15144460 tex4=15144460
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C39874 geom=13B5D0A8 mesh=0 start=0 prims=276 type=5 flags=0x00000021 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15144460 tex1=15144580 tex2=15144460 tex3=15144460 tex4=15144460 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C39874 geom=13B5D0A8 mesh=0 start=0 prims=276 hr=0x00000000
+[MAT_LOAD] mat=13C3991C type=0 flags=0x00000033 base=prop_barrel_tint baseD3D=15143560 palName=prop_barrel_pile_03_frag__pal palRW=13BFF860 palD3D=151438C0
+[MAT_ROUTE] mat=13C3991C geom=13BE52D0 mesh=0 start=0 prims=656 base=prop_barrel_tint type=0 flags=0x00000033 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.031250 baseTex=15143560 palName=prop_barrel_pile_03_frag__pal palTex=151438C0 palDescHR=0x00000000 palSize=64x16 palFmt=21 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3991C geom=13BE52D0 mesh=0 start=0 prims=656 type=0 flags=0x00000033 tint=0.031250 PS=0F4755A0 VS=00000000 tex0=15143560 tex1=00000000 tex2=00000000 tex3=151438C0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD] mat=13C39A18 type=0 flags=0x00000000 base=prop_oilcan_01a baseD3D=151447E0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C39A18 geom=13C722C8 mesh=0 start=0 prims=250 base=prop_oilcan_01a type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=151447E0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C39A18 geom=13C722C8 mesh=0 start=0 prims=250 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=151447E0 tex1=00000000 tex2=00000000 tex3=151447E0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD_NO_BASE] mat=13C39AC0 type=0 flags=0x00000000 texture=00000000 raster=00000000 palName=<none>
+[MAT_LOAD] mat=13C39B68 type=0 flags=0x00000000 base=prop_aircon_s_02 baseD3D=15144C80 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C39B68 geom=13C05B18 mesh=0 start=0 prims=112 base=prop_aircon_s_02 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15144C80 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C39B68 geom=13C05B18 mesh=0 start=0 prims=112 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15144C80 tex1=00000000 tex2=00000000 tex3=15144C80 tex4=00000000 blend=0 src=5 dst=6 alphaTest=0 zWrite=1 cull=2
+[MAT_LOAD] mat=13C39C10 type=0 flags=0x00000000 base=prop_elecbox_21 baseD3D=15143680 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C39C10 geom=13C1E150 mesh=0 start=0 prims=98 base=prop_elecbox_21 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15143680 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C39C10 geom=13C1E150 mesh=0 start=0 prims=98 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15143680 tex1=00000000 tex2=00000000 tex3=15143680 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD_NO_BASE] mat=13C39CB8 type=5 flags=0x00000003 texture=00000000 raster=00000000 palName=<none>
+[MAT_LOAD] mat=13C39D0C type=0 flags=0x00000000 base=prop_elecbox_23prop_glass_a baseD3D=15144200 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_DRAW_UNMATCHED] geom=13C73FE8 start=0 prims=808 type=4 baseTex0=00000000 activeMaterialCount=1 hasMeshHeader=1
+[MAT_ROUTE] mat=13C39D0C geom=13C73FE8 mesh=1 start=2424 prims=116 base=prop_elecbox_23prop_glass_a type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15144200 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C39D0C geom=13C73FE8 mesh=1 start=2424 prims=116 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15144200 tex1=00000000 tex2=00000000 tex3=15144200 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD] mat=13C39E08 type=5 flags=0x00000003 base=prop_elecbox_22 baseD3D=15144DA0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C39E5C type=0 flags=0x00000000 base=prop_elecbox_22prop_elecbox_22 baseD3D=15144A20 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C39E08 geom=13C82730 mesh=0 start=0 prims=240 base=prop_elecbox_22 type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15144DA0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=13C82730 verts=438 tris=298 vb=1541E2A0 decl=154FA960
+[TINT_COLOR0_STATS] mat=13C39E08 geom=13C82730 base=prop_elecbox_22 verts=438 palette=0x0 RGBAmin=76,76,76,255 RGBAmax=233,233,233,255 uniqueB=35 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C39E08 geom=13C82730 firstRGBA=210,210,210,255 210,210,210,255 210,210,210,255 210,210,210,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 160,160,160,255 160,160,160,255 160,160,160,255 160,160,160,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C39E08 geom=13C82730 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C39E08 geom=13C82730 decl=154FA960 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C39E08 geom=13C82730 stream0=1541E360 hr0=0x00000000 offset0=0 stride0=36 stream1=1541E2A0 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C39E08 geom=13C82730 mesh=0 base=prop_elecbox_22 tanVB=1541E2A0 tanDecl=154FA960 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=15144DA0 tex1=15143B20 tex2=15143A00 tex3=15144DA0 tex4=15144DA0
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C39E08 geom=13C82730 mesh=0 start=0 prims=240 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15144DA0 tex1=15143B20 tex2=15143A00 tex3=15144DA0 tex4=15144DA0 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C39E08 geom=13C82730 mesh=0 start=0 prims=240 hr=0x00000000
+[MAT_ROUTE] mat=13C39E5C geom=13C82730 mesh=1 start=720 prims=58 base=prop_elecbox_22prop_elecbox_22 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15144A20 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C39E5C geom=13C82730 mesh=1 start=720 prims=58 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15144A20 tex1=00000000 tex2=00000000 tex3=15144A20 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD_NO_BASE] mat=13C39F58 type=5 flags=0x00000017 texture=00000000 raster=00000000 palName=prop_bollard_01a_pal
+[MAT_LOAD] mat=13C3A054 type=0 flags=0x00000000 base=prop_wheel_tyre baseD3D=15145480 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3A054 geom=13C8B4F0 mesh=0 start=0 prims=252 base=prop_wheel_tyre type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15145480 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3A054 geom=13C8B4F0 mesh=0 start=0 prims=252 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15145480 tex1=00000000 tex2=00000000 tex3=15145480 tex4=00000000 blend=0 src=5 dst=6 alphaTest=0 zWrite=1 cull=2
+[MAT_LOAD] mat=13C3A0FC type=0 flags=0x00000020 base=prop_barier_conc_05c baseD3D=15146CE0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3A150 type=0 flags=0x00000000 base=im_wall_concrete33 baseD3D=1522A7A0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3A1A4 type=1 flags=0x00000000 base=im_wall_concrete33 baseD3D=1522A7A0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3A1F8 type=5 flags=0x00000000 base=prop_pile_rubble_02 baseD3D=15146BA0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3A24C type=0 flags=0x00000000 base=prop_barier_conc_05c baseD3D=15146CE0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3A0FC geom=13C8E4E0 mesh=0 start=0 prims=706 base=prop_barier_conc_05c type=0 flags=0x00000020 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15146CE0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3A0FC geom=13C8E4E0 mesh=0 start=0 prims=706 type=0 flags=0x00000020 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15146CE0 tex1=00000000 tex2=00000000 tex3=15146CE0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3A150 geom=13C8E4E0 mesh=1 start=2118 prims=166 base=im_wall_concrete33 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=1522A7A0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3A150 geom=13C8E4E0 mesh=1 start=2118 prims=166 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=1522A7A0 tex1=00000000 tex2=00000000 tex3=1522A7A0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3A1A4 geom=13C8E4E0 mesh=2 start=2616 prims=382 base=im_wall_concrete33 type=1 flags=0x00000000 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.000000 baseTex=1522A7A0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3A1A4 geom=13C8E4E0 mesh=2 start=2616 prims=382 type=1 flags=0x00000000 tint=0.000000 PS=0F475280 VS=00000000 tex0=1522A7A0 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[MAT_ROUTE] mat=13C3A1F8 geom=13C8E4E0 mesh=3 start=3762 prims=848 base=prop_pile_rubble_02 type=5 flags=0x00000000 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15146BA0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=13C8E4E0 verts=2163 tris=2299 vb=1541E080 decl=155E2EE0
+[TINT_COLOR0_STATS] mat=13C3A1F8 geom=13C8E4E0 base=prop_pile_rubble_02 verts=2163 palette=0x0 RGBAmin=76,76,0,255 RGBAmax=249,249,255,255 uniqueB=143 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3A1F8 geom=13C8E4E0 firstRGBA=76,76,76,255 76,76,76,255 76,76,76,255 160,160,160,255 160,160,160,255 160,160,160,255 160,160,160,255 160,160,160,255 160,160,160,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 160,160,160,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3A1F8 geom=13C8E4E0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3A1F8 geom=13C8E4E0 decl=155E2EE0 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3A1F8 geom=13C8E4E0 stream0=1541D7E0 hr0=0x00000000 offset0=0 stride0=36 stream1=1541E080 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3A1F8 geom=13C8E4E0 mesh=3 base=prop_pile_rubble_02 tanVB=1541E080 tanDecl=155E2EE0 tintSelector=0.000000 flags=0x00000000 PS=0F4750A0 VS=15140EC0 tex0=15146BA0 tex1=15146BA0 tex2=15146BA0 tex3=15146BA0 tex4=15146BA0
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3A1F8 geom=13C8E4E0 mesh=3 start=3762 prims=848 type=5 flags=0x00000000 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15146BA0 tex1=15146BA0 tex2=15146BA0 tex3=15146BA0 tex4=15146BA0 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3A1F8 geom=13C8E4E0 mesh=3 start=3762 prims=848 hr=0x00000000
+[MAT_ROUTE] mat=13C3A24C geom=13C8E4E0 mesh=4 start=6306 prims=197 base=prop_barier_conc_05c type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15146CE0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3A24C geom=13C8E4E0 mesh=4 start=6306 prims=197 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15146CE0 tex1=00000000 tex2=00000000 tex3=15146CE0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD] mat=13C3A2F4 type=5 flags=0x00000003 base=prop_byard_paintcans_01 baseD3D=1522A0A0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3A2F4 geom=13BE9600 mesh=0 start=0 prims=44 base=prop_byard_paintcans_01 type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=1522A0A0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=13BE9600 verts=52 tris=44 vb=1541DB80 decl=154F2A40
+[TINT_COLOR0_STATS] mat=13C3A2F4 geom=13BE9600 base=prop_byard_paintcans_01 verts=52 palette=0x0 RGBAmin=76,76,76,255 RGBAmax=210,210,210,255 uniqueB=8 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3A2F4 geom=13BE9600 firstRGBA=187,187,187,255 152,152,152,255 167,167,167,255 192,192,192,255 192,192,192,255 187,187,187,255 167,167,167,255 152,152,152,255 117,117,117,255 96,96,96,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 117,117,117,255 167,167,167,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3A2F4 geom=13BE9600 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3A2F4 geom=13BE9600 decl=154F2A40 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3A2F4 geom=13BE9600 stream0=1541D7E0 hr0=0x00000000 offset0=0 stride0=36 stream1=1541DB80 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3A2F4 geom=13BE9600 mesh=0 base=prop_byard_paintcans_01 tanVB=1541DB80 tanDecl=154F2A40 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=1522A0A0 tex1=1522A9E0 tex2=15228F60 tex3=1522A0A0 tex4=1522A0A0
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3A2F4 geom=13BE9600 mesh=0 start=0 prims=44 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=1522A0A0 tex1=1522A9E0 tex2=15228F60 tex3=1522A0A0 tex4=1522A0A0 blend=0 src=5 dst=6 alphaTest=0 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3A2F4 geom=13BE9600 mesh=0 start=0 prims=44 hr=0x00000000
+[MAT_LOAD] mat=13C3A39C type=0 flags=0x00000000 base=prop_cablespool_01b baseD3D=1522A680 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3A39C geom=13CA98E8 mesh=0 start=0 prims=468 base=prop_cablespool_01b type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=1522A680 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3A39C geom=13CA98E8 mesh=0 start=0 prims=468 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=1522A680 tex1=00000000 tex2=00000000 tex3=1522A680 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD] mat=13C3A444 type=0 flags=0x00000000 base=prop_oldlight_01 baseD3D=152299C0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3A444 geom=13CB3808 mesh=0 start=0 prims=442 base=prop_oldlight_01 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=152299C0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3A444 geom=13CB3808 mesh=0 start=0 prims=442 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=152299C0 tex1=00000000 tex2=00000000 tex3=152299C0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD] mat=13C3A63C type=5 flags=0x00000014 base=prop_dumpster_02_tintb baseD3D=1522AB20 palName=prop_dumpster_02b_pal palRW=13C29F74 palD3D=15229400
+[MAT_LOAD] mat=13C3A690 type=0 flags=0x00000000 base=prop_skip_inner_a baseD3D=1522AD60 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3A6E4 type=1 flags=0x00000000 base=A78C1E29 baseD3D=15228D00 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3A63C geom=13CB9CC8 mesh=0 start=0 prims=1144 base=prop_dumpster_02_tintb type=5 flags=0x00000014 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.031250 baseTex=1522AB20 palName=prop_dumpster_02b_pal palTex=15229400 palDescHR=0x00000000 palSize=64x16 palFmt=21 prePS=00000000 preVS=00000000
+[DUMPSTER DIP #1] geom=0x13CB9CC8 startIdx=0 prims=1144 -> MATCH meshIdx=0 dType=5 pal=[prop_dumpster_02b_pal]
+[TANGENT_CREATED] geom=13CB9CC8 verts=1674 tris=1196 vb=1541E700 decl=1551EA80
+[TINT_COLOR0_STATS] mat=13C3A63C geom=13CB9CC8 base=prop_dumpster_02_tintb verts=1674 palette=64x16 RGBAmin=0,0,0,255 RGBAmax=185,182,204,255 uniqueB=33 uniquePaletteColumns=10
+[TINT_COLOR0_SAMPLE] mat=13C3A63C geom=13CB9CC8 firstRGBA=126,124,13,255 128,126,22,255 126,124,22,255 124,123,22,255 0,0,22,255 0,0,20,255 0,0,13,255 0,0,22,255 6,6,22,255 6,6,22,255 6,6,22,255 5,5,13,255 0,0,16,255 0,0,16,255 0,0,16,255 0,0,16,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3A63C geom=13CB9CC8 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3A63C geom=13CB9CC8 decl=1551EA80 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3A63C geom=13CB9CC8 stream0=1541EC00 hr0=0x00000000 offset0=0 stride0=36 stream1=1541E700 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3A63C geom=13CB9CC8 mesh=0 base=prop_dumpster_02_tintb tanVB=1541E700 tanDecl=1551EA80 tintSelector=0.031250 flags=0x00000014 PS=0F4750A0 VS=15140EC0 tex0=1522AB20 tex1=1522AB20 tex2=1522AB20 tex3=15229400 tex4=1522AB20
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3A63C geom=13CB9CC8 mesh=0 start=0 prims=1144 type=5 flags=0x00000014 tint=0.031250 PS=0F4750A0 VS=15140EC0 tex0=1522AB20 tex1=1522AB20 tex2=1522AB20 tex3=15229400 tex4=1522AB20 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3A63C geom=13CB9CC8 mesh=0 start=0 prims=1144 hr=0x00000000
+[MAT_ROUTE] mat=13C3A690 geom=13CB9CC8 mesh=1 start=3432 prims=24 base=prop_skip_inner_a type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=1522AD60 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[DUMPSTER DIP #2] geom=0x13CB9CC8 startIdx=3432 prims=24 -> MATCH meshIdx=1 dType=0 pal=[none]
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3A690 geom=13CB9CC8 mesh=1 start=3432 prims=24 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=1522AD60 tex1=00000000 tex2=00000000 tex3=1522AD60 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3A6E4 geom=13CB9CC8 mesh=2 start=3504 prims=28 base=A78C1E29 type=1 flags=0x00000000 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.000000 baseTex=15228D00 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[DUMPSTER DIP #3] geom=0x13CB9CC8 startIdx=3504 prims=28 -> MATCH meshIdx=2 dType=1 pal=[none]
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3A6E4 geom=13CB9CC8 mesh=2 start=3504 prims=28 type=1 flags=0x00000000 tint=0.000000 PS=0F475280 VS=00000000 tex0=15228D00 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[DUMPSTER DIP #4] geom=0x13CB9CC8 startIdx=0 prims=1144 -> MATCH meshIdx=0 dType=5 pal=[prop_dumpster_02b_pal]
+[DUMPSTER DIP #5] geom=0x13CB9CC8 startIdx=3432 prims=24 -> MATCH meshIdx=1 dType=0 pal=[none]
+[DUMPSTER DIP #6] geom=0x13CB9CC8 startIdx=3504 prims=28 -> MATCH meshIdx=2 dType=1 pal=[none]
+[DUMPSTER DIP #7] geom=0x13CB9CC8 startIdx=0 prims=1144 -> MATCH meshIdx=0 dType=5 pal=[prop_dumpster_02b_pal]
+[DUMPSTER DIP #8] geom=0x13CB9CC8 startIdx=3432 prims=24 -> MATCH meshIdx=1 dType=0 pal=[none]
+[DUMPSTER DIP #9] geom=0x13CB9CC8 startIdx=3504 prims=28 -> MATCH meshIdx=2 dType=1 pal=[none]
+[MAT_LOAD] mat=13C3A7E0 type=5 flags=0x00000002 base=prop_fnclink_02_dark baseD3D=15228E20 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3A834 type=0 flags=0x00000001 base=A46CA184 baseD3D=15229520 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3A888 type=0 flags=0x00000000 base=88C2E531 baseD3D=15229760 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3A7E0 geom=13CCCA90 mesh=0 start=0 prims=218 base=prop_fnclink_02_dark type=5 flags=0x00000002 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15228E20 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=13CCCA90 verts=594 tris=734 vb=1541D8A0 decl=155AB800
+[TINT_COLOR0_STATS] mat=13C3A7E0 geom=13CCCA90 base=prop_fnclink_02_dark verts=594 palette=0x0 RGBAmin=76,76,76,255 RGBAmax=227,227,227,255 uniqueB=66 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3A7E0 geom=13CCCA90 firstRGBA=160,160,160,255 160,160,160,255 160,160,160,255 160,160,160,255 210,210,210,255 210,210,210,255 210,210,210,255 210,210,210,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3A7E0 geom=13CCCA90 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3A7E0 geom=13CCCA90 decl=155AB800 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3A7E0 geom=13CCCA90 stream0=1541EC00 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D8A0 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3A7E0 geom=13CCCA90 mesh=0 base=prop_fnclink_02_dark tanVB=1541D8A0 tanDecl=155AB800 tintSelector=0.000000 flags=0x00000002 PS=0F4750A0 VS=15140EC0 tex0=15228E20 tex1=15228E20 tex2=15229640 tex3=15228E20 tex4=15228E20
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3A7E0 geom=13CCCA90 mesh=0 start=0 prims=218 type=5 flags=0x00000002 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15228E20 tex1=15228E20 tex2=15229640 tex3=15228E20 tex4=15228E20 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3A7E0 geom=13CCCA90 mesh=0 start=0 prims=218 hr=0x00000000
+[MAT_ROUTE] mat=13C3A834 geom=13CCCA90 mesh=1 start=654 prims=24 base=A46CA184 type=0 flags=0x00000001 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15229520 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3A834 geom=13CCCA90 mesh=1 start=654 prims=24 type=0 flags=0x00000001 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15229520 tex1=00000000 tex2=00000000 tex3=15229520 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3A888 geom=13CCCA90 mesh=2 start=726 prims=492 base=88C2E531 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15229760 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3A888 geom=13CCCA90 mesh=2 start=726 prims=492 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15229760 tex1=00000000 tex2=00000000 tex3=15229760 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[DUMPSTER DIP #10] geom=0x13CB9CC8 startIdx=0 prims=1144 -> MATCH meshIdx=0 dType=5 pal=[prop_dumpster_02b_pal]
+[DUMPSTER DIP #11] geom=0x13CB9CC8 startIdx=3432 prims=24 -> MATCH meshIdx=1 dType=0 pal=[none]
+[DUMPSTER DIP #12] geom=0x13CB9CC8 startIdx=3504 prims=28 -> MATCH meshIdx=2 dType=1 pal=[none]
+[DUMPSTER DIP #13] geom=0x13CB9CC8 startIdx=0 prims=1144 -> MATCH meshIdx=0 dType=5 pal=[prop_dumpster_02b_pal]
+[DUMPSTER DIP #14] geom=0x13CB9CC8 startIdx=3432 prims=24 -> MATCH meshIdx=1 dType=0 pal=[none]
+[DUMPSTER DIP #15] geom=0x13CB9CC8 startIdx=3504 prims=28 -> MATCH meshIdx=2 dType=1 pal=[none]
+[DUMPSTER DIP #16] geom=0x13CB9CC8 startIdx=0 prims=1144 -> MATCH meshIdx=0 dType=5 pal=[prop_dumpster_02b_pal]
+[DUMPSTER DIP #17] geom=0x13CB9CC8 startIdx=3432 prims=24 -> MATCH meshIdx=1 dType=0 pal=[none]
+[DUMPSTER DIP #18] geom=0x13CB9CC8 startIdx=3504 prims=28 -> MATCH meshIdx=2 dType=1 pal=[none]
+[DUMPSTER DIP #19] geom=0x13CB9CC8 startIdx=0 prims=1144 -> MATCH meshIdx=0 dType=5 pal=[prop_dumpster_02b_pal]
+[DUMPSTER DIP #20] geom=0x13CB9CC8 startIdx=3432 prims=24 -> MATCH meshIdx=1 dType=0 pal=[none]
+[DUMPSTER DIP #21] geom=0x13CB9CC8 startIdx=3504 prims=28 -> MATCH meshIdx=2 dType=1 pal=[none]
+[DUMPSTER DIP #22] geom=0x13CB9CC8 startIdx=0 prims=1144 -> MATCH meshIdx=0 dType=5 pal=[prop_dumpster_02b_pal]
+[DUMPSTER DIP #23] geom=0x13CB9CC8 startIdx=3432 prims=24 -> MATCH meshIdx=1 dType=0 pal=[none]
+[DUMPSTER DIP #24] geom=0x13CB9CC8 startIdx=3504 prims=28 -> MATCH meshIdx=2 dType=1 pal=[none]
+[DUMPSTER DIP #25] geom=0x13CB9CC8 startIdx=0 prims=1144 -> MATCH meshIdx=0 dType=5 pal=[prop_dumpster_02b_pal]
+[DUMPSTER DIP #26] geom=0x13CB9CC8 startIdx=3432 prims=24 -> MATCH meshIdx=1 dType=0 pal=[none]
+[DUMPSTER DIP #27] geom=0x13CB9CC8 startIdx=3504 prims=28 -> MATCH meshIdx=2 dType=1 pal=[none]
+[MAT_LOAD] mat=13C3A984 type=5 flags=0x00000002 base=prop_fnclink_02_dark baseD3D=15228E20 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3A9D8 type=0 flags=0x00000001 base=A46CA184 baseD3D=15229520 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3AA2C type=0 flags=0x00000000 base=88C2E531 baseD3D=15229760 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3A984 geom=13CD4738 mesh=0 start=0 prims=300 base=prop_fnclink_02_dark type=5 flags=0x00000002 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15228E20 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=13CD4738 verts=680 tris=840 vb=1541D960 decl=154F97A0
+[TINT_COLOR0_STATS] mat=13C3A984 geom=13CD4738 base=prop_fnclink_02_dark verts=680 palette=0x0 RGBAmin=76,76,76,255 RGBAmax=227,227,227,255 uniqueB=73 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3A984 geom=13CD4738 firstRGBA=210,210,210,255 210,210,210,255 210,210,210,255 210,210,210,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 160,160,160,255 160,160,160,255 160,160,160,255 160,160,160,255 160,160,160,255 160,160,160,255 160,160,160,255 160,160,160,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3A984 geom=13CD4738 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3A984 geom=13CD4738 decl=154F97A0 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3A984 geom=13CD4738 stream0=1541EC00 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D960 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3A984 geom=13CD4738 mesh=0 base=prop_fnclink_02_dark tanVB=1541D960 tanDecl=154F97A0 tintSelector=0.000000 flags=0x00000002 PS=0F4750A0 VS=15140EC0 tex0=15228E20 tex1=15228E20 tex2=15229640 tex3=15228E20 tex4=15228E20
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3A984 geom=13CD4738 mesh=0 start=0 prims=300 type=5 flags=0x00000002 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15228E20 tex1=15228E20 tex2=15229640 tex3=15228E20 tex4=15228E20 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3A984 geom=13CD4738 mesh=0 start=0 prims=300 hr=0x00000000
+[MAT_ROUTE] mat=13C3A9D8 geom=13CD4738 mesh=1 start=900 prims=20 base=A46CA184 type=0 flags=0x00000001 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15229520 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3A9D8 geom=13CD4738 mesh=1 start=900 prims=20 type=0 flags=0x00000001 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15229520 tex1=00000000 tex2=00000000 tex3=15229520 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3AA2C geom=13CD4738 mesh=2 start=960 prims=520 base=88C2E531 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15229760 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3AA2C geom=13CD4738 mesh=2 start=960 prims=520 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15229760 tex1=00000000 tex2=00000000 tex3=15229760 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD] mat=13C3AB28 type=5 flags=0x00000002 base=prop_fnclink_02_dark baseD3D=15228E20 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3AB7C type=0 flags=0x00000001 base=A46CA184 baseD3D=15229520 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3ABD0 type=0 flags=0x00000000 base=88C2E531 baseD3D=15229760 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3AB28 geom=13CDD5C0 mesh=0 start=0 prims=306 base=prop_fnclink_02_dark type=5 flags=0x00000002 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15228E20 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=13CDD5C0 verts=781 tris=1066 vb=1541EB40 decl=155E5240
+[TINT_COLOR0_STATS] mat=13C3AB28 geom=13CDD5C0 base=prop_fnclink_02_dark verts=781 palette=0x0 RGBAmin=76,76,76,255 RGBAmax=227,227,227,255 uniqueB=94 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3AB28 geom=13CDD5C0 firstRGBA=210,210,210,255 210,210,210,255 210,210,210,255 210,210,210,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3AB28 geom=13CDD5C0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3AB28 geom=13CDD5C0 decl=155E5240 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3AB28 geom=13CDD5C0 stream0=1541E360 hr0=0x00000000 offset0=0 stride0=36 stream1=1541EB40 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3AB28 geom=13CDD5C0 mesh=0 base=prop_fnclink_02_dark tanVB=1541EB40 tanDecl=155E5240 tintSelector=0.000000 flags=0x00000002 PS=0F4750A0 VS=15140EC0 tex0=15228E20 tex1=15228E20 tex2=15229640 tex3=15228E20 tex4=15228E20
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3AB28 geom=13CDD5C0 mesh=0 start=0 prims=306 type=5 flags=0x00000002 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15228E20 tex1=15228E20 tex2=15229640 tex3=15228E20 tex4=15228E20 blend=0 src=5 dst=6 alphaTest=0 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3AB28 geom=13CDD5C0 mesh=0 start=0 prims=306 hr=0x00000000
+[MAT_ROUTE] mat=13C3AB7C geom=13CDD5C0 mesh=1 start=918 prims=28 base=A46CA184 type=0 flags=0x00000001 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15229520 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3AB7C geom=13CDD5C0 mesh=1 start=918 prims=28 type=0 flags=0x00000001 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15229520 tex1=00000000 tex2=00000000 tex3=15229520 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3ABD0 geom=13CDD5C0 mesh=2 start=1002 prims=732 base=88C2E531 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15229760 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3ABD0 geom=13CDD5C0 mesh=2 start=1002 prims=732 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15229760 tex1=00000000 tex2=00000000 tex3=15229760 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[DUMPSTER DIP #28] geom=0x13CB9CC8 startIdx=0 prims=1144 -> MATCH meshIdx=0 dType=5 pal=[prop_dumpster_02b_pal]
+[DUMPSTER DIP #29] geom=0x13CB9CC8 startIdx=3432 prims=24 -> MATCH meshIdx=1 dType=0 pal=[none]
+[DUMPSTER DIP #30] geom=0x13CB9CC8 startIdx=3504 prims=28 -> MATCH meshIdx=2 dType=1 pal=[none]
+[DUMPSTER DIP #31] geom=0x13CB9CC8 startIdx=0 prims=1144 -> MATCH meshIdx=0 dType=5 pal=[prop_dumpster_02b_pal]
+[DUMPSTER DIP #32] geom=0x13CB9CC8 startIdx=3432 prims=24 -> MATCH meshIdx=1 dType=0 pal=[none]
+[DUMPSTER DIP #33] geom=0x13CB9CC8 startIdx=3504 prims=28 -> MATCH meshIdx=2 dType=1 pal=[none]
+[DUMPSTER DIP #34] geom=0x13CB9CC8 startIdx=0 prims=1144 -> MATCH meshIdx=0 dType=5 pal=[prop_dumpster_02b_pal]
+[DUMPSTER DIP #35] geom=0x13CB9CC8 startIdx=3432 prims=24 -> MATCH meshIdx=1 dType=0 pal=[none]
+[DUMPSTER DIP #36] geom=0x13CB9CC8 startIdx=3504 prims=28 -> MATCH meshIdx=2 dType=1 pal=[none]
+[DUMPSTER DIP #37] geom=0x13CB9CC8 startIdx=0 prims=1144 -> MATCH meshIdx=0 dType=5 pal=[prop_dumpster_02b_pal]
+[DUMPSTER DIP #38] geom=0x13CB9CC8 startIdx=3432 prims=24 -> MATCH meshIdx=1 dType=0 pal=[none]
+[DUMPSTER DIP #39] geom=0x13CB9CC8 startIdx=3504 prims=28 -> MATCH meshIdx=2 dType=1 pal=[none]
+[DUMPSTER DIP #40] geom=0x13CB9CC8 startIdx=0 prims=1144 -> MATCH meshIdx=0 dType=5 pal=[prop_dumpster_02b_pal]
+[MAT_LOAD] mat=13C3ACCC type=0 flags=0x00000000 base=A46CA184 baseD3D=15228AC0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3AD20 type=0 flags=0x00000000 base=prop_raserwireprop_raserwire_a baseD3D=15229080 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3AD74 type=5 flags=0x00000000 base=prop_fnclink_02b_dark baseD3D=1522AC40 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3ACCC geom=13CE7ED8 mesh=0 start=0 prims=48 base=A46CA184 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15228AC0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3ACCC geom=13CE7ED8 mesh=0 start=0 prims=48 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15228AC0 tex1=00000000 tex2=00000000 tex3=15228AC0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3AD20 geom=13CE7ED8 mesh=1 start=144 prims=32 base=prop_raserwireprop_raserwire_a type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15229080 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3AD20 geom=13CE7ED8 mesh=1 start=144 prims=32 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15229080 tex1=00000000 tex2=00000000 tex3=15229080 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3AD74 geom=13CE7ED8 mesh=2 start=240 prims=176 base=prop_fnclink_02b_dark type=5 flags=0x00000000 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=1522AC40 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=13CE7ED8 verts=293 tris=256 vb=1541E140 decl=155E5600
+[TINT_COLOR0_STATS] mat=13C3AD74 geom=13CE7ED8 base=prop_fnclink_02b_dark verts=293 palette=0x0 RGBAmin=76,76,76,255 RGBAmax=227,227,227,255 uniqueB=20 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3AD74 geom=13CE7ED8 firstRGBA=76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 160,160,160,255 160,160,160,255 160,160,160,255 160,160,160,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3AD74 geom=13CE7ED8 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3AD74 geom=13CE7ED8 decl=155E5600 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3AD74 geom=13CE7ED8 stream0=1541EC00 hr0=0x00000000 offset0=0 stride0=36 stream1=1541E140 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3AD74 geom=13CE7ED8 mesh=2 base=prop_fnclink_02b_dark tanVB=1541E140 tanDecl=155E5600 tintSelector=0.000000 flags=0x00000000 PS=0F4750A0 VS=15140EC0 tex0=1522AC40 tex1=1522AC40 tex2=1522AC40 tex3=1522AC40 tex4=1522AC40
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3AD74 geom=13CE7ED8 mesh=2 start=240 prims=176 type=5 flags=0x00000000 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=1522AC40 tex1=1522AC40 tex2=1522AC40 tex3=1522AC40 tex4=1522AC40 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3AD74 geom=13CE7ED8 mesh=2 start=240 prims=176 hr=0x00000000
+[MAT_LOAD] mat=13C3AE70 type=5 flags=0x00000002 base=prop_fnclink_02_dark baseD3D=15228E20 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3AEC4 type=0 flags=0x00000001 base=A46CA184 baseD3D=15229520 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3AF18 type=0 flags=0x00000000 base=A46CA184 baseD3D=15229520 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3AF6C type=0 flags=0x00000000 base=88C2E531 baseD3D=15229760 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3AE70 geom=13CEB700 mesh=0 start=0 prims=186 base=prop_fnclink_02_dark type=5 flags=0x00000002 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15228E20 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=13CEB700 verts=1561 tris=2446 vb=1541DA00 decl=154F86C0
+[TINT_COLOR0_STATS] mat=13C3AE70 geom=13CEB700 base=prop_fnclink_02_dark verts=1561 palette=0x0 RGBAmin=76,76,76,255 RGBAmax=228,228,228,255 uniqueB=121 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3AE70 geom=13CEB700 firstRGBA=192,192,192,255 76,76,76,255 101,101,101,255 223,223,223,255 192,192,192,255 76,76,76,255 100,100,100,255 223,223,223,255 192,192,192,255 76,76,76,255 101,101,101,255 223,223,223,255 192,192,192,255 76,76,76,255 100,100,100,255 223,223,223,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3AE70 geom=13CEB700 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3AE70 geom=13CEB700 decl=154F86C0 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3AE70 geom=13CEB700 stream0=1541E640 hr0=0x00000000 offset0=0 stride0=36 stream1=1541DA00 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3AE70 geom=13CEB700 mesh=0 base=prop_fnclink_02_dark tanVB=1541DA00 tanDecl=154F86C0 tintSelector=0.000000 flags=0x00000002 PS=0F4750A0 VS=15140EC0 tex0=15228E20 tex1=15228E20 tex2=15229640 tex3=15228E20 tex4=15228E20
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3AE70 geom=13CEB700 mesh=0 start=0 prims=186 type=5 flags=0x00000002 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15228E20 tex1=15228E20 tex2=15229640 tex3=15228E20 tex4=15228E20 blend=0 src=5 dst=6 alphaTest=0 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3AE70 geom=13CEB700 mesh=0 start=0 prims=186 hr=0x00000000
+[MAT_ROUTE] mat=13C3AEC4 geom=13CEB700 mesh=1 start=558 prims=12 base=A46CA184 type=0 flags=0x00000001 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15229520 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3AEC4 geom=13CEB700 mesh=1 start=558 prims=12 type=0 flags=0x00000001 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15229520 tex1=00000000 tex2=00000000 tex3=15229520 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3AF18 geom=13CEB700 mesh=2 start=594 prims=96 base=A46CA184 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15229520 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3AF18 geom=13CEB700 mesh=2 start=594 prims=96 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15229520 tex1=00000000 tex2=00000000 tex3=15229520 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3AF6C geom=13CEB700 mesh=3 start=882 prims=2152 base=88C2E531 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15229760 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3AF6C geom=13CEB700 mesh=3 start=882 prims=2152 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15229760 tex1=00000000 tex2=00000000 tex3=15229760 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD] mat=13C3B068 type=0 flags=0x00000000 base=A46CA184 baseD3D=15228AC0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3B0BC type=0 flags=0x00000000 base=prop_raserwireprop_raserwire_a baseD3D=15229080 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3B110 type=5 flags=0x00000000 base=prop_fnclink_02b_dark baseD3D=1522AC40 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3B068 geom=13D01950 mesh=0 start=0 prims=48 base=A46CA184 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15228AC0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3B068 geom=13D01950 mesh=0 start=0 prims=48 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15228AC0 tex1=00000000 tex2=00000000 tex3=15228AC0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3B0BC geom=13D01950 mesh=1 start=144 prims=32 base=prop_raserwireprop_raserwire_a type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15229080 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3B0BC geom=13D01950 mesh=1 start=144 prims=32 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15229080 tex1=00000000 tex2=00000000 tex3=15229080 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3B110 geom=13D01950 mesh=2 start=240 prims=112 base=prop_fnclink_02b_dark type=5 flags=0x00000000 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=1522AC40 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=13D01950 verts=206 tris=192 vb=1541DCE0 decl=156EE160
+[TINT_COLOR0_STATS] mat=13C3B110 geom=13D01950 base=prop_fnclink_02b_dark verts=206 palette=0x0 RGBAmin=76,76,76,255 RGBAmax=227,227,227,255 uniqueB=19 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3B110 geom=13D01950 firstRGBA=76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 160,160,160,255 160,160,160,255 160,160,160,255 160,160,160,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3B110 geom=13D01950 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3B110 geom=13D01950 decl=156EE160 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3B110 geom=13D01950 stream0=1541E640 hr0=0x00000000 offset0=0 stride0=36 stream1=1541DCE0 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3B110 geom=13D01950 mesh=2 base=prop_fnclink_02b_dark tanVB=1541DCE0 tanDecl=156EE160 tintSelector=0.000000 flags=0x00000000 PS=0F4750A0 VS=15140EC0 tex0=1522AC40 tex1=1522AC40 tex2=1522AC40 tex3=1522AC40 tex4=1522AC40
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3B110 geom=13D01950 mesh=2 start=240 prims=112 type=5 flags=0x00000000 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=1522AC40 tex1=1522AC40 tex2=1522AC40 tex3=1522AC40 tex4=1522AC40 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3B110 geom=13D01950 mesh=2 start=240 prims=112 hr=0x00000000
+[MAT_LOAD] mat=13C3B20C type=5 flags=0x00000000 base=prop_fnclink_02b_dark baseD3D=1522AC40 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3B260 type=0 flags=0x00000000 base=A46CA184 baseD3D=15228AC0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3B2B4 type=0 flags=0x00000000 base=prop_raserwireprop_raserwire_a baseD3D=15229080 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3B20C geom=13D041C0 mesh=0 start=0 prims=240 base=prop_fnclink_02b_dark type=5 flags=0x00000000 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=1522AC40 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=13D041C0 verts=436 tris=400 vb=1541DE60 decl=156EE640
+[TINT_COLOR0_STATS] mat=13C3B20C geom=13D041C0 base=prop_fnclink_02b_dark verts=436 palette=0x0 RGBAmin=76,76,76,255 RGBAmax=231,231,231,255 uniqueB=39 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3B20C geom=13D041C0 firstRGBA=231,231,231,255 171,171,171,255 193,193,193,255 119,119,119,255 119,119,119,255 193,193,193,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 171,171,171,255 231,231,231,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3B20C geom=13D041C0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3B20C geom=13D041C0 decl=156EE640 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3B20C geom=13D041C0 stream0=1541E640 hr0=0x00000000 offset0=0 stride0=36 stream1=1541DE60 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3B20C geom=13D041C0 mesh=0 base=prop_fnclink_02b_dark tanVB=1541DE60 tanDecl=156EE640 tintSelector=0.000000 flags=0x00000000 PS=0F4750A0 VS=15140EC0 tex0=1522AC40 tex1=1522AC40 tex2=1522AC40 tex3=1522AC40 tex4=1522AC40
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3B20C geom=13D041C0 mesh=0 start=0 prims=240 type=5 flags=0x00000000 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=1522AC40 tex1=1522AC40 tex2=1522AC40 tex3=1522AC40 tex4=1522AC40 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3B20C geom=13D041C0 mesh=0 start=0 prims=240 hr=0x00000000
+[MAT_ROUTE] mat=13C3B260 geom=13D041C0 mesh=1 start=720 prims=96 base=A46CA184 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15228AC0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3B260 geom=13D041C0 mesh=1 start=720 prims=96 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15228AC0 tex1=00000000 tex2=00000000 tex3=15228AC0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3B2B4 geom=13D041C0 mesh=2 start=1008 prims=64 base=prop_raserwireprop_raserwire_a type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15229080 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3B2B4 geom=13D041C0 mesh=2 start=1008 prims=64 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15229080 tex1=00000000 tex2=00000000 tex3=15229080 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD] mat=13C3B3B0 type=0 flags=0x00000000 base=A46CA184 baseD3D=15228AC0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3B404 type=0 flags=0x00000000 base=prop_raserwireprop_raserwire_a baseD3D=15229080 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3B458 type=5 flags=0x00000000 base=prop_fnclink_02b_dark baseD3D=1522AC40 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3B3B0 geom=13D095E8 mesh=0 start=0 prims=16 base=A46CA184 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15228AC0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3B3B0 geom=13D095E8 mesh=0 start=0 prims=16 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15228AC0 tex1=00000000 tex2=00000000 tex3=15228AC0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3B404 geom=13D095E8 mesh=1 start=48 prims=32 base=prop_raserwireprop_raserwire_a type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15229080 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3B404 geom=13D095E8 mesh=1 start=48 prims=32 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15229080 tex1=00000000 tex2=00000000 tex3=15229080 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3B458 geom=13D095E8 mesh=2 start=144 prims=506 base=prop_fnclink_02b_dark type=5 flags=0x00000000 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=1522AC40 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=13D095E8 verts=857 tris=554 vb=1541E9E0 decl=156EE800
+[TINT_COLOR0_STATS] mat=13C3B458 geom=13D095E8 base=prop_fnclink_02b_dark verts=857 palette=0x0 RGBAmin=76,76,76,255 RGBAmax=229,229,229,255 uniqueB=37 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3B458 geom=13D095E8 firstRGBA=76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 160,160,160,255 160,160,160,255 160,160,160,255 160,160,160,255 160,160,160,255 160,160,160,255 160,160,160,255 160,160,160,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3B458 geom=13D095E8 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3B458 geom=13D095E8 decl=156EE800 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3B458 geom=13D095E8 stream0=1541E640 hr0=0x00000000 offset0=0 stride0=36 stream1=1541E9E0 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3B458 geom=13D095E8 mesh=2 base=prop_fnclink_02b_dark tanVB=1541E9E0 tanDecl=156EE800 tintSelector=0.000000 flags=0x00000000 PS=0F4750A0 VS=15140EC0 tex0=1522AC40 tex1=1522AC40 tex2=1522AC40 tex3=1522AC40 tex4=1522AC40
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3B458 geom=13D095E8 mesh=2 start=144 prims=506 type=5 flags=0x00000000 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=1522AC40 tex1=1522AC40 tex2=1522AC40 tex3=1522AC40 tex4=1522AC40 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3B458 geom=13D095E8 mesh=2 start=144 prims=506 hr=0x00000000
+[MAT_LOAD] mat=13C3B554 type=5 flags=0x00000003 base=prop_rub_litter_gen baseD3D=15229C00 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3B554 geom=13D12DB0 mesh=0 start=0 prims=488 base=prop_rub_litter_gen type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15229C00 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=13D12DB0 verts=630 tris=488 vb=1541E580 decl=156EE9A0
+[TINT_COLOR0_STATS] mat=13C3B554 geom=13D12DB0 base=prop_rub_litter_gen verts=630 palette=0x0 RGBAmin=76,76,76,255 RGBAmax=251,251,251,255 uniqueB=106 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3B554 geom=13D12DB0 firstRGBA=207,207,207,255 194,194,194,255 195,195,195,255 208,208,208,255 219,219,219,255 125,125,125,255 135,135,135,255 197,197,197,255 189,189,189,255 184,184,184,255 133,133,133,255 135,135,135,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3B554 geom=13D12DB0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3B554 geom=13D12DB0 decl=156EE9A0 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3B554 geom=13D12DB0 stream0=1541E360 hr0=0x00000000 offset0=0 stride0=36 stream1=1541E580 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3B554 geom=13D12DB0 mesh=0 base=prop_rub_litter_gen tanVB=1541E580 tanDecl=156EE9A0 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=15229C00 tex1=1522AE80 tex2=15229F80 tex3=15229C00 tex4=15229C00
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3B554 geom=13D12DB0 mesh=0 start=0 prims=488 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15229C00 tex1=1522AE80 tex2=15229F80 tex3=15229C00 tex4=15229C00 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3B554 geom=13D12DB0 mesh=0 start=0 prims=488 hr=0x00000000
+[MAT_LOAD] mat=13C3B650 type=0 flags=0x00000000 base=prop_cardboard_box_01a baseD3D=15229D40 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3B650 geom=13D1A1D0 mesh=0 start=0 prims=132 base=prop_cardboard_box_01a type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15229D40 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3B650 geom=13D1A1D0 mesh=0 start=0 prims=132 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15229D40 tex1=00000000 tex2=00000000 tex3=15229D40 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD] mat=13C3B6F8 type=0 flags=0x00000000 base=prop_new_courier_box baseD3D=1522A1E0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3B6F8 geom=15FD2778 mesh=0 start=0 prims=72 base=prop_new_courier_box type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=1522A1E0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3B6F8 geom=15FD2778 mesh=0 start=0 prims=72 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=1522A1E0 tex1=00000000 tex2=00000000 tex3=1522A1E0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD] mat=13C3BDDC type=0 flags=0x00000000 base=mh_rsn_sc1_02_ledges baseD3D=1538D3E0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3BE30 type=0 flags=0x00000000 base=sc1_01_rsn_tapge9 baseD3D=1538B000 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3BE84 type=4 flags=0x00000000 base=sc1_01_railingsc1_01_railing_a baseD3D=1538C160 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3BDDC geom=1602C828 mesh=0 start=0 prims=312 base=mh_rsn_sc1_02_ledges type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=1538D3E0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3BDDC geom=1602C828 mesh=0 start=0 prims=312 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=1538D3E0 tex1=00000000 tex2=00000000 tex3=1538D3E0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3BE30 geom=1602C828 mesh=1 start=936 prims=32 base=sc1_01_rsn_tapge9 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=1538B000 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3BE30 geom=1602C828 mesh=1 start=936 prims=32 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=1538B000 tex1=00000000 tex2=00000000 tex3=1538B000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3BE84 geom=1602C828 mesh=2 start=1032 prims=12 base=sc1_01_railingsc1_01_railing_a type=4 flags=0x00000000 routeCandidate=CUTOUT_PS_CANDIDATE tintSelector=0.000000 baseTex=1538C160 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3BE84 geom=1602C828 mesh=2 start=1032 prims=12 type=4 flags=0x00000000 tint=0.000000 PS=0F475820 VS=00000000 tex0=1538C160 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_LOAD] mat=13C3BF80 type=0 flags=0x00000000 base=mh_rsn_sc1_02_ledges baseD3D=1538D3E0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3BF80 geom=160339F8 mesh=0 start=0 prims=696 base=mh_rsn_sc1_02_ledges type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=1538D3E0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3BF80 geom=160339F8 mesh=0 start=0 prims=696 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=1538D3E0 tex1=00000000 tex2=00000000 tex3=1538D3E0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD] mat=13C3C028 type=5 flags=0x00000003 base=im_roof08 baseD3D=153881C0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C07C type=0 flags=0x00000000 base=sc1_03_rsn_ns_bboard_0001 baseD3D=15635C00 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C0D0 type=5 flags=0x00000003 base=sc1_01_rsn_ns_aircon_0001 baseD3D=156378E0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C124 type=0 flags=0x00000000 base=sc1_01_rsn_tapge9 baseD3D=1538B000 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C178 type=5 flags=0x00000017 base=im_roof04 baseD3D=1538BA60 palName=sc1_01_build1_pal palRW=13BE4D5C palD3D=15636E80
+[MAT_LOAD] mat=13C3C1CC type=5 flags=0x00000003 base=im_wall_concrete32 baseD3D=15637320 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C220 type=0 flags=0x00000000 base=sc1_02_rsn_mh_wall_0011 baseD3D=15637EC0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C274 type=5 flags=0x00000003 base=im_wall12 baseD3D=15387500 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C2C8 type=5 flags=0x00000001 base=im_wall21 baseD3D=1538CCE0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C31C type=5 flags=0x00000001 base=rsn_et_brick002 baseD3D=15636420 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C370 type=4 flags=0x00000000 base=334D21EB baseD3D=1538CE20 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C3C4 type=5 flags=0x00000001 base=et_nonslip_vrusty baseD3D=15386AA0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C418 type=0 flags=0x00000000 base=sc1_01_rsn_tapge3 baseD3D=15387640 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C46C type=5 flags=0x00000000 base=rsn_mh_sc1page02 baseD3D=153880A0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C4C0 type=5 flags=0x00000002 base=rsn_mh_sc3page02 baseD3D=1538AC80 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C514 type=0 flags=0x00000000 base=sc1_01_rsn_mh_decotpage01 baseD3D=153871A0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C568 type=0 flags=0x00000000 base=rsn_am_doors_back_01_d baseD3D=15386D00 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C5BC type=5 flags=0x00000003 base=im_metaldoor02 baseD3D=153872C0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C610 type=5 flags=0x00000003 base=sc1_01_rsn_ns_wall_0002 baseD3D=15635AE0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C664 type=5 flags=0x00000003 base=sc1_01_rsn_ns_wall_0003 baseD3D=15387C00 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C6B8 type=0 flags=0x00000000 base=sc1_01_rsn_ns_sign_0001 baseD3D=15637440 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C70C type=0 flags=0x00000000 base=sc01_rnmo_door01 baseD3D=15387F80 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C760 type=0 flags=0x00000000 base=sc1_01_rsn_ns_sign_0002 baseD3D=15636FA0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C7B4 type=0 flags=0x00000000 base=rsn_mh_sc1_02_decodoortpage01 baseD3D=153863C0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C808 type=4 flags=0x00000000 base=sc1_01_railingsc1_01_railing_a baseD3D=1538C160 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C85C type=1 flags=0x00000000 base=1170EC5D baseD3D=153864E0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3C028 geom=16041DE0 mesh=0 start=0 prims=224 base=im_roof08 type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=153881C0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=16041DE0 verts=22573 tris=15038 vb=1541D680 decl=156EDC60
+[TINT_COLOR0_STATS] mat=13C3C028 geom=16041DE0 base=im_roof08 verts=22573 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=226,226,255,255 uniqueB=173 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3C028 geom=16041DE0 firstRGBA=65,2,0,255 67,1,0,255 66,0,0,255 65,0,0,255 66,0,0,255 65,2,0,255 65,1,0,255 70,2,0,255 72,1,0,255 76,3,0,255 76,1,0,255 70,2,0,255 76,4,0,255 76,5,0,255 92,10,0,255 92,9,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3C028 geom=16041DE0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3C028 geom=16041DE0 decl=156EDC60 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3C028 geom=16041DE0 stream0=1541E920 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D680 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3C028 geom=16041DE0 mesh=0 base=im_roof08 tanVB=1541D680 tanDecl=156EDC60 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=153881C0 tex1=15387E40 tex2=15387060 tex3=153881C0 tex4=153881C0
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C028 geom=16041DE0 mesh=0 start=0 prims=224 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=153881C0 tex1=15387E40 tex2=15387060 tex3=153881C0 tex4=153881C0 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3C028 geom=16041DE0 mesh=0 start=0 prims=224 hr=0x00000000
+[MAT_ROUTE] mat=13C3C07C geom=16041DE0 mesh=1 start=672 prims=4 base=sc1_03_rsn_ns_bboard_0001 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15635C00 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C07C geom=16041DE0 mesh=1 start=672 prims=4 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15635C00 tex1=00000000 tex2=00000000 tex3=15635C00 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3C0D0 geom=16041DE0 mesh=2 start=684 prims=952 base=sc1_01_rsn_ns_aircon_0001 type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=156378E0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=13C3C0D0 geom=16041DE0 base=sc1_01_rsn_ns_aircon_0001 verts=22573 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=226,226,255,255 uniqueB=173 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3C0D0 geom=16041DE0 firstRGBA=65,2,0,255 67,1,0,255 66,0,0,255 65,0,0,255 66,0,0,255 65,2,0,255 65,1,0,255 70,2,0,255 72,1,0,255 76,3,0,255 76,1,0,255 70,2,0,255 76,4,0,255 76,5,0,255 92,10,0,255 92,9,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3C0D0 geom=16041DE0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3C0D0 geom=16041DE0 decl=156EDC60 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3C0D0 geom=16041DE0 stream0=1541E920 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D680 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3C0D0 geom=16041DE0 mesh=2 base=sc1_01_rsn_ns_aircon_0001 tanVB=1541D680 tanDecl=156EDC60 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=156378E0 tex1=156370E0 tex2=15636300 tex3=156378E0 tex4=156378E0
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C0D0 geom=16041DE0 mesh=2 start=684 prims=952 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=156378E0 tex1=156370E0 tex2=15636300 tex3=156378E0 tex4=156378E0 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3C0D0 geom=16041DE0 mesh=2 start=684 prims=952 hr=0x00000000
+[MAT_ROUTE] mat=13C3C124 geom=16041DE0 mesh=3 start=3540 prims=702 base=sc1_01_rsn_tapge9 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=1538B000 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C124 geom=16041DE0 mesh=3 start=3540 prims=702 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=1538B000 tex1=00000000 tex2=00000000 tex3=1538B000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3C178 geom=16041DE0 mesh=4 start=5646 prims=287 base=im_roof04 type=5 flags=0x00000017 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.031250 baseTex=1538BA60 palName=sc1_01_build1_pal palTex=15636E80 palDescHR=0x00000000 palSize=64x16 palFmt=21 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=13C3C178 geom=16041DE0 base=im_roof04 verts=22573 palette=64x16 RGBAmin=15,0,0,255 RGBAmax=226,226,255,255 uniqueB=173 uniquePaletteColumns=60
+[TINT_COLOR0_SAMPLE] mat=13C3C178 geom=16041DE0 firstRGBA=65,2,0,255 67,1,0,255 66,0,0,255 65,0,0,255 66,0,0,255 65,2,0,255 65,1,0,255 70,2,0,255 72,1,0,255 76,3,0,255 76,1,0,255 70,2,0,255 76,4,0,255 76,5,0,255 92,10,0,255 92,9,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3C178 geom=16041DE0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3C178 geom=16041DE0 decl=156EDC60 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3C178 geom=16041DE0 stream0=1541E920 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D680 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3C178 geom=16041DE0 mesh=4 base=im_roof04 tanVB=1541D680 tanDecl=156EDC60 tintSelector=0.031250 flags=0x00000017 PS=0F4750A0 VS=15140EC0 tex0=1538BA60 tex1=1538AB60 tex2=1538C040 tex3=15636E80 tex4=1538BA60
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C178 geom=16041DE0 mesh=4 start=5646 prims=287 type=5 flags=0x00000017 tint=0.031250 PS=0F4750A0 VS=15140EC0 tex0=1538BA60 tex1=1538AB60 tex2=1538C040 tex3=15636E80 tex4=1538BA60 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3C178 geom=16041DE0 mesh=4 start=5646 prims=287 hr=0x00000000
+[MAT_ROUTE] mat=13C3C1CC geom=16041DE0 mesh=5 start=6507 prims=1341 base=im_wall_concrete32 type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15637320 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=13C3C1CC geom=16041DE0 base=im_wall_concrete32 verts=22573 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=226,226,255,255 uniqueB=173 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3C1CC geom=16041DE0 firstRGBA=65,2,0,255 67,1,0,255 66,0,0,255 65,0,0,255 66,0,0,255 65,2,0,255 65,1,0,255 70,2,0,255 72,1,0,255 76,3,0,255 76,1,0,255 70,2,0,255 76,4,0,255 76,5,0,255 92,10,0,255 92,9,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3C1CC geom=16041DE0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3C1CC geom=16041DE0 decl=156EDC60 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3C1CC geom=16041DE0 stream0=1541E920 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D680 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3C1CC geom=16041DE0 mesh=5 base=im_wall_concrete32 tanVB=1541D680 tanDecl=156EDC60 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=15637320 tex1=15388540 tex2=15637A20 tex3=15637320 tex4=15637320
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C1CC geom=16041DE0 mesh=5 start=6507 prims=1341 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15637320 tex1=15388540 tex2=15637A20 tex3=15637320 tex4=15637320 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3C1CC geom=16041DE0 mesh=5 start=6507 prims=1341 hr=0x00000000
+[MAT_ROUTE] mat=13C3C220 geom=16041DE0 mesh=6 start=10530 prims=951 base=sc1_02_rsn_mh_wall_0011 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15637EC0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C220 geom=16041DE0 mesh=6 start=10530 prims=951 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15637EC0 tex1=00000000 tex2=00000000 tex3=15637EC0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3C274 geom=16041DE0 mesh=7 start=13383 prims=1930 base=im_wall12 type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15387500 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=13C3C274 geom=16041DE0 base=im_wall12 verts=22573 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=226,226,255,255 uniqueB=173 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3C274 geom=16041DE0 firstRGBA=65,2,0,255 67,1,0,255 66,0,0,255 65,0,0,255 66,0,0,255 65,2,0,255 65,1,0,255 70,2,0,255 72,1,0,255 76,3,0,255 76,1,0,255 70,2,0,255 76,4,0,255 76,5,0,255 92,10,0,255 92,9,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3C274 geom=16041DE0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3C274 geom=16041DE0 decl=156EDC60 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3C274 geom=16041DE0 stream0=1541E920 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D680 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3C274 geom=16041DE0 mesh=7 base=im_wall12 tanVB=1541D680 tanDecl=156EDC60 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=15387500 tex1=15386E20 tex2=15637200 tex3=15387500 tex4=15387500
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C274 geom=16041DE0 mesh=7 start=13383 prims=1930 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15387500 tex1=15386E20 tex2=15637200 tex3=15387500 tex4=15387500 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3C274 geom=16041DE0 mesh=7 start=13383 prims=1930 hr=0x00000000
+[MAT_ROUTE] mat=13C3C2C8 geom=16041DE0 mesh=8 start=19173 prims=716 base=im_wall21 type=5 flags=0x00000001 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=1538CCE0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=13C3C2C8 geom=16041DE0 base=im_wall21 verts=22573 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=226,226,255,255 uniqueB=173 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3C2C8 geom=16041DE0 firstRGBA=65,2,0,255 67,1,0,255 66,0,0,255 65,0,0,255 66,0,0,255 65,2,0,255 65,1,0,255 70,2,0,255 72,1,0,255 76,3,0,255 76,1,0,255 70,2,0,255 76,4,0,255 76,5,0,255 92,10,0,255 92,9,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3C2C8 geom=16041DE0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3C2C8 geom=16041DE0 decl=156EDC60 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3C2C8 geom=16041DE0 stream0=1541E920 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D680 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3C2C8 geom=16041DE0 mesh=8 base=im_wall21 tanVB=1541D680 tanDecl=156EDC60 tintSelector=0.000000 flags=0x00000001 PS=0F4750A0 VS=15140EC0 tex0=1538CCE0 tex1=1538ADC0 tex2=1538CCE0 tex3=1538CCE0 tex4=1538CCE0
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C2C8 geom=16041DE0 mesh=8 start=19173 prims=716 type=5 flags=0x00000001 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=1538CCE0 tex1=1538ADC0 tex2=1538CCE0 tex3=1538CCE0 tex4=1538CCE0 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3C2C8 geom=16041DE0 mesh=8 start=19173 prims=716 hr=0x00000000
+[MAT_ROUTE] mat=13C3C31C geom=16041DE0 mesh=9 start=21321 prims=361 base=rsn_et_brick002 type=5 flags=0x00000001 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15636420 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=13C3C31C geom=16041DE0 base=rsn_et_brick002 verts=22573 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=226,226,255,255 uniqueB=173 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3C31C geom=16041DE0 firstRGBA=65,2,0,255 67,1,0,255 66,0,0,255 65,0,0,255 66,0,0,255 65,2,0,255 65,1,0,255 70,2,0,255 72,1,0,255 76,3,0,255 76,1,0,255 70,2,0,255 76,4,0,255 76,5,0,255 92,10,0,255 92,9,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3C31C geom=16041DE0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3C31C geom=16041DE0 decl=156EDC60 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3C31C geom=16041DE0 stream0=1541E920 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D680 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3C31C geom=16041DE0 mesh=9 base=rsn_et_brick002 tanVB=1541D680 tanDecl=156EDC60 tintSelector=0.000000 flags=0x00000001 PS=0F4750A0 VS=15140EC0 tex0=15636420 tex1=15386600 tex2=15636420 tex3=15636420 tex4=15636420
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C31C geom=16041DE0 mesh=9 start=21321 prims=361 type=5 flags=0x00000001 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15636420 tex1=15386600 tex2=15636420 tex3=15636420 tex4=15636420 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3C31C geom=16041DE0 mesh=9 start=21321 prims=361 hr=0x00000000
+[MAT_ROUTE] mat=13C3C370 geom=16041DE0 mesh=10 start=22404 prims=24 base=334D21EB type=4 flags=0x00000000 routeCandidate=CUTOUT_PS_CANDIDATE tintSelector=0.000000 baseTex=1538CE20 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C370 geom=16041DE0 mesh=10 start=22404 prims=24 type=4 flags=0x00000000 tint=0.000000 PS=0F475820 VS=00000000 tex0=1538CE20 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_ROUTE] mat=13C3C3C4 geom=16041DE0 mesh=11 start=22476 prims=69 base=et_nonslip_vrusty type=5 flags=0x00000001 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15386AA0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=13C3C3C4 geom=16041DE0 base=et_nonslip_vrusty verts=22573 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=226,226,255,255 uniqueB=173 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3C3C4 geom=16041DE0 firstRGBA=65,2,0,255 67,1,0,255 66,0,0,255 65,0,0,255 66,0,0,255 65,2,0,255 65,1,0,255 70,2,0,255 72,1,0,255 76,3,0,255 76,1,0,255 70,2,0,255 76,4,0,255 76,5,0,255 92,10,0,255 92,9,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3C3C4 geom=16041DE0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3C3C4 geom=16041DE0 decl=156EDC60 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3C3C4 geom=16041DE0 stream0=1541E920 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D680 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3C3C4 geom=16041DE0 mesh=11 base=et_nonslip_vrusty tanVB=1541D680 tanDecl=156EDC60 tintSelector=0.000000 flags=0x00000001 PS=0F4750A0 VS=15140EC0 tex0=15386AA0 tex1=153879A0 tex2=15386AA0 tex3=15386AA0 tex4=15386AA0
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C3C4 geom=16041DE0 mesh=11 start=22476 prims=69 type=5 flags=0x00000001 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15386AA0 tex1=153879A0 tex2=15386AA0 tex3=15386AA0 tex4=15386AA0 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3C3C4 geom=16041DE0 mesh=11 start=22476 prims=69 hr=0x00000000
+[MAT_ROUTE] mat=13C3C418 geom=16041DE0 mesh=12 start=22683 prims=2037 base=sc1_01_rsn_tapge3 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15387640 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C418 geom=16041DE0 mesh=12 start=22683 prims=2037 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15387640 tex1=00000000 tex2=00000000 tex3=15387640 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3C46C geom=16041DE0 mesh=13 start=28794 prims=715 base=rsn_mh_sc1page02 type=5 flags=0x00000000 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=153880A0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=13C3C46C geom=16041DE0 base=rsn_mh_sc1page02 verts=22573 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=226,226,255,255 uniqueB=173 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3C46C geom=16041DE0 firstRGBA=65,2,0,255 67,1,0,255 66,0,0,255 65,0,0,255 66,0,0,255 65,2,0,255 65,1,0,255 70,2,0,255 72,1,0,255 76,3,0,255 76,1,0,255 70,2,0,255 76,4,0,255 76,5,0,255 92,10,0,255 92,9,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3C46C geom=16041DE0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3C46C geom=16041DE0 decl=156EDC60 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3C46C geom=16041DE0 stream0=1541E920 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D680 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3C46C geom=16041DE0 mesh=13 base=rsn_mh_sc1page02 tanVB=1541D680 tanDecl=156EDC60 tintSelector=0.000000 flags=0x00000000 PS=0F4750A0 VS=15140EC0 tex0=153880A0 tex1=153880A0 tex2=153880A0 tex3=153880A0 tex4=153880A0
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C46C geom=16041DE0 mesh=13 start=28794 prims=715 type=5 flags=0x00000000 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=153880A0 tex1=153880A0 tex2=153880A0 tex3=153880A0 tex4=153880A0 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3C46C geom=16041DE0 mesh=13 start=28794 prims=715 hr=0x00000000
+[MAT_ROUTE] mat=13C3C4C0 geom=16041DE0 mesh=14 start=30939 prims=442 base=rsn_mh_sc3page02 type=5 flags=0x00000002 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=1538AC80 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=13C3C4C0 geom=16041DE0 base=rsn_mh_sc3page02 verts=22573 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=226,226,255,255 uniqueB=173 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3C4C0 geom=16041DE0 firstRGBA=65,2,0,255 67,1,0,255 66,0,0,255 65,0,0,255 66,0,0,255 65,2,0,255 65,1,0,255 70,2,0,255 72,1,0,255 76,3,0,255 76,1,0,255 70,2,0,255 76,4,0,255 76,5,0,255 92,10,0,255 92,9,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3C4C0 geom=16041DE0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3C4C0 geom=16041DE0 decl=156EDC60 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3C4C0 geom=16041DE0 stream0=1541E920 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D680 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3C4C0 geom=16041DE0 mesh=14 base=rsn_mh_sc3page02 tanVB=1541D680 tanDecl=156EDC60 tintSelector=0.000000 flags=0x00000002 PS=0F4750A0 VS=15140EC0 tex0=1538AC80 tex1=1538AC80 tex2=1538AEE0 tex3=1538AC80 tex4=1538AC80
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C4C0 geom=16041DE0 mesh=14 start=30939 prims=442 type=5 flags=0x00000002 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=1538AC80 tex1=1538AC80 tex2=1538AEE0 tex3=1538AC80 tex4=1538AC80 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3C4C0 geom=16041DE0 mesh=14 start=30939 prims=442 hr=0x00000000
+[MAT_ROUTE] mat=13C3C514 geom=16041DE0 mesh=15 start=32265 prims=2300 base=sc1_01_rsn_mh_decotpage01 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=153871A0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C514 geom=16041DE0 mesh=15 start=32265 prims=2300 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=153871A0 tex1=00000000 tex2=00000000 tex3=153871A0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3C568 geom=16041DE0 mesh=16 start=39165 prims=64 base=rsn_am_doors_back_01_d type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15386D00 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C568 geom=16041DE0 mesh=16 start=39165 prims=64 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15386D00 tex1=00000000 tex2=00000000 tex3=15386D00 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3C5BC geom=16041DE0 mesh=17 start=39357 prims=128 base=im_metaldoor02 type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=153872C0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=13C3C5BC geom=16041DE0 base=im_metaldoor02 verts=22573 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=226,226,255,255 uniqueB=173 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3C5BC geom=16041DE0 firstRGBA=65,2,0,255 67,1,0,255 66,0,0,255 65,0,0,255 66,0,0,255 65,2,0,255 65,1,0,255 70,2,0,255 72,1,0,255 76,3,0,255 76,1,0,255 70,2,0,255 76,4,0,255 76,5,0,255 92,10,0,255 92,9,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3C5BC geom=16041DE0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3C5BC geom=16041DE0 decl=156EDC60 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3C5BC geom=16041DE0 stream0=1541E920 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D680 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3C5BC geom=16041DE0 mesh=17 base=im_metaldoor02 tanVB=1541D680 tanDecl=156EDC60 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=153872C0 tex1=15387AE0 tex2=15387D20 tex3=153872C0 tex4=153872C0
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C5BC geom=16041DE0 mesh=17 start=39357 prims=128 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=153872C0 tex1=15387AE0 tex2=15387D20 tex3=153872C0 tex4=153872C0 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3C5BC geom=16041DE0 mesh=17 start=39357 prims=128 hr=0x00000000
+[MAT_ROUTE] mat=13C3C610 geom=16041DE0 mesh=18 start=39741 prims=482 base=sc1_01_rsn_ns_wall_0002 type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15635AE0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=13C3C610 geom=16041DE0 base=sc1_01_rsn_ns_wall_0002 verts=22573 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=226,226,255,255 uniqueB=173 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3C610 geom=16041DE0 firstRGBA=65,2,0,255 67,1,0,255 66,0,0,255 65,0,0,255 66,0,0,255 65,2,0,255 65,1,0,255 70,2,0,255 72,1,0,255 76,3,0,255 76,1,0,255 70,2,0,255 76,4,0,255 76,5,0,255 92,10,0,255 92,9,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3C610 geom=16041DE0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3C610 geom=16041DE0 decl=156EDC60 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3C610 geom=16041DE0 stream0=1541E920 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D680 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3C610 geom=16041DE0 mesh=18 base=sc1_01_rsn_ns_wall_0002 tanVB=1541D680 tanDecl=156EDC60 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=15635AE0 tex1=153873E0 tex2=15386F40 tex3=15635AE0 tex4=15635AE0
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C610 geom=16041DE0 mesh=18 start=39741 prims=482 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15635AE0 tex1=153873E0 tex2=15386F40 tex3=15635AE0 tex4=15635AE0 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3C610 geom=16041DE0 mesh=18 start=39741 prims=482 hr=0x00000000
+[MAT_ROUTE] mat=13C3C664 geom=16041DE0 mesh=19 start=41187 prims=89 base=sc1_01_rsn_ns_wall_0003 type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15387C00 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=13C3C664 geom=16041DE0 base=sc1_01_rsn_ns_wall_0003 verts=22573 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=226,226,255,255 uniqueB=173 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3C664 geom=16041DE0 firstRGBA=65,2,0,255 67,1,0,255 66,0,0,255 65,0,0,255 66,0,0,255 65,2,0,255 65,1,0,255 70,2,0,255 72,1,0,255 76,3,0,255 76,1,0,255 70,2,0,255 76,4,0,255 76,5,0,255 92,10,0,255 92,9,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3C664 geom=16041DE0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3C664 geom=16041DE0 decl=156EDC60 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3C664 geom=16041DE0 stream0=1541E920 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D680 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3C664 geom=16041DE0 mesh=19 base=sc1_01_rsn_ns_wall_0003 tanVB=1541D680 tanDecl=156EDC60 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=15387C00 tex1=15636D60 tex2=15386F40 tex3=15387C00 tex4=15387C00
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C664 geom=16041DE0 mesh=19 start=41187 prims=89 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15387C00 tex1=15636D60 tex2=15386F40 tex3=15387C00 tex4=15387C00 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3C664 geom=16041DE0 mesh=19 start=41187 prims=89 hr=0x00000000
+[MAT_ROUTE] mat=13C3C6B8 geom=16041DE0 mesh=20 start=41454 prims=272 base=sc1_01_rsn_ns_sign_0001 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15637440 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C6B8 geom=16041DE0 mesh=20 start=41454 prims=272 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15637440 tex1=00000000 tex2=00000000 tex3=15637440 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3C70C geom=16041DE0 mesh=21 start=42270 prims=308 base=sc01_rnmo_door01 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15387F80 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C70C geom=16041DE0 mesh=21 start=42270 prims=308 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15387F80 tex1=00000000 tex2=00000000 tex3=15387F80 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3C760 geom=16041DE0 mesh=22 start=43194 prims=2 base=sc1_01_rsn_ns_sign_0002 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15636FA0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C760 geom=16041DE0 mesh=22 start=43194 prims=2 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15636FA0 tex1=00000000 tex2=00000000 tex3=15636FA0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3C7B4 geom=16041DE0 mesh=23 start=43200 prims=140 base=rsn_mh_sc1_02_decodoortpage01 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=153863C0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C7B4 geom=16041DE0 mesh=23 start=43200 prims=140 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=153863C0 tex1=00000000 tex2=00000000 tex3=153863C0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3C808 geom=16041DE0 mesh=24 start=43620 prims=16 base=sc1_01_railingsc1_01_railing_a type=4 flags=0x00000000 routeCandidate=CUTOUT_PS_CANDIDATE tintSelector=0.000000 baseTex=1538C160 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C808 geom=16041DE0 mesh=24 start=43620 prims=16 type=4 flags=0x00000000 tint=0.000000 PS=0F475820 VS=00000000 tex0=1538C160 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_ROUTE] mat=13C3C85C geom=16041DE0 mesh=25 start=43668 prims=482 base=1170EC5D type=1 flags=0x00000000 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.000000 baseTex=153864E0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C85C geom=16041DE0 mesh=25 start=43668 prims=482 type=1 flags=0x00000000 tint=0.000000 PS=0F475280 VS=00000000 tex0=153864E0 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[MAT_LOAD] mat=13C3C904 type=3 flags=0x00000001 base=im_road_012 baseD3D=152257E0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C958 type=5 flags=0x00000003 base=sc1_09_rsn_ns_ground_0001 baseD3D=15637580 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3C9AC type=6 flags=0x00000003 base=dc_road_damage_dirt_002 baseD3D=14FDC8C0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=13C3CA00 type=6 flags=0x00000003 base=im_road_damage_03 baseD3D=14FDFF20 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=13C3C904 geom=160B78A0 mesh=0 start=0 prims=830 base=im_road_012 type=3 flags=0x00000001 routeCandidate=TERRAIN_4LYR_CANDIDATE tintSelector=0.000000 baseTex=152257E0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=160B78A0 verts=1077 tris=1275 vb=1541DAC0 decl=156EDFA0
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C904 geom=160B78A0 mesh=0 start=0 prims=830 type=3 flags=0x00000001 tint=0.000000 PS=0F475A00 VS=1512AB40 tex0=152257E0 tex1=15386280 tex2=15387880 tex3=15388420 tex4=15386980 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=13C3C958 geom=160B78A0 mesh=1 start=2490 prims=155 base=sc1_09_rsn_ns_ground_0001 type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15637580 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=13C3C958 geom=160B78A0 base=sc1_09_rsn_ns_ground_0001 verts=1077 palette=0x0 RGBAmin=0,0,0,255 RGBAmax=255,255,255,255 uniqueB=18 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3C958 geom=160B78A0 firstRGBA=255,255,0,255 255,255,0,255 191,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 183,15,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3C958 geom=160B78A0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3C958 geom=160B78A0 decl=156EDFA0 hr=0x00000000 elementsHr=0x00000000 count=7 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3C958 geom=160B78A0 stream0=1541E200 hr0=0x00000000 offset0=0 stride0=44 stream1=1541DAC0 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3C958 geom=160B78A0 mesh=1 base=sc1_09_rsn_ns_ground_0001 tanVB=1541DAC0 tanDecl=156EDFA0 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=15637580 tex1=156360A0 tex2=15637C60 tex3=15637580 tex4=15637580
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C958 geom=160B78A0 mesh=1 start=2490 prims=155 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15637580 tex1=156360A0 tex2=15637C60 tex3=15637580 tex4=15637580 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=13C3C958 geom=160B78A0 mesh=1 start=2490 prims=155 hr=0x00000000
+[MAT_ROUTE] mat=13C3C9AC geom=160B78A0 mesh=2 start=2955 prims=194 base=dc_road_damage_dirt_002 type=6 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=14FDC8C0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=13C3C9AC geom=160B78A0 base=dc_road_damage_dirt_002 verts=1077 palette=0x0 RGBAmin=0,0,0,255 RGBAmax=255,255,255,255 uniqueB=18 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3C9AC geom=160B78A0 firstRGBA=255,255,0,255 255,255,0,255 191,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 183,15,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3C9AC geom=160B78A0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3C9AC geom=160B78A0 decl=156EDFA0 hr=0x00000000 elementsHr=0x00000000 count=7 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3C9AC geom=160B78A0 stream0=1541E200 hr0=0x00000000 offset0=0 stride0=44 stream1=1541DAC0 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3C9AC geom=160B78A0 mesh=2 base=dc_road_damage_dirt_002 tanVB=1541DAC0 tanDecl=156EDFA0 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=14FDC8C0 tex1=14EE90A0 tex2=14EE9660 tex3=14FDC8C0 tex4=14FDC8C0
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3C9AC geom=160B78A0 mesh=2 start=2955 prims=194 type=6 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=14FDC8C0 tex1=14EE90A0 tex2=14EE9660 tex3=14FDC8C0 tex4=14FDC8C0 blend=1 src=5 dst=6 alphaTest=1 zWrite=0 cull=2
+[MAT_DRAW_RESULT] mat=13C3C9AC geom=160B78A0 mesh=2 start=2955 prims=194 hr=0x00000000
+[MAT_ROUTE] mat=13C3CA00 geom=160B78A0 mesh=3 start=3537 prims=96 base=im_road_damage_03 type=6 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=14FDFF20 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=13C3CA00 geom=160B78A0 base=im_road_damage_03 verts=1077 palette=0x0 RGBAmin=0,0,0,255 RGBAmax=255,255,255,255 uniqueB=18 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=13C3CA00 geom=160B78A0 firstRGBA=255,255,0,255 255,255,0,255 191,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 183,15,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255 0,255,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=13C3CA00 geom=160B78A0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=13C3CA00 geom=160B78A0 decl=156EDFA0 hr=0x00000000 elementsHr=0x00000000 count=7 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=13C3CA00 geom=160B78A0 stream0=1541E200 hr0=0x00000000 offset0=0 stride0=44 stream1=1541DAC0 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=13C3CA00 geom=160B78A0 mesh=3 base=im_road_damage_03 tanVB=1541DAC0 tanDecl=156EDFA0 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=14FDFF20 tex1=14EEBEE0 tex2=14EEA7C0 tex3=14FDFF20 tex4=14FDFF20
+[MAT_PIPELINE_BEFORE_DRAW] mat=13C3CA00 geom=160B78A0 mesh=3 start=3537 prims=96 type=6 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=14FDFF20 tex1=14EEBEE0 tex2=14EEA7C0 tex3=14FDFF20 tex4=14FDFF20 blend=1 src=5 dst=6 alphaTest=1 zWrite=0 cull=2
+[MAT_DRAW_RESULT] mat=13C3CA00 geom=160B78A0 mesh=3 start=3537 prims=96 hr=0x00000000
+[MAT_LOAD] mat=160FA744 type=3 flags=0x00000001 base=im_road_012 baseD3D=152257E0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FA798 type=6 flags=0x00000003 base=im_road_damage_03 baseD3D=14FDFF20 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FA7EC type=6 flags=0x00000003 base=dc_road_damage_dirt_002 baseD3D=14FDC8C0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FA840 type=1 flags=0x00000000 base=AC4BDBEC baseD3D=158493A0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=160FA744 geom=16104080 mesh=0 start=0 prims=882 base=im_road_012 type=3 flags=0x00000001 routeCandidate=TERRAIN_4LYR_CANDIDATE tintSelector=0.000000 baseTex=152257E0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=16104080 verts=1447 tris=1467 vb=1541EAA0 decl=156EE300
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FA744 geom=16104080 mesh=0 start=0 prims=882 type=3 flags=0x00000001 tint=0.000000 PS=0F475A00 VS=1512AB40 tex0=152257E0 tex1=15386280 tex2=15387880 tex3=15388420 tex4=15386980 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=160FA798 geom=16104080 mesh=1 start=2646 prims=135 base=im_road_damage_03 type=6 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=14FDFF20 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=160FA798 geom=16104080 base=im_road_damage_03 verts=1447 palette=0x0 RGBAmin=0,0,0,255 RGBAmax=255,255,255,255 uniqueB=4 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=160FA798 geom=16104080 firstRGBA=85,255,0,255 0,255,0,255 0,255,0,255 194,194,0,255 144,144,0,255 167,167,0,255 167,167,0,255 207,207,0,255 194,194,0,255 243,243,0,255 185,185,0,255 175,175,0,255 255,255,0,255 255,255,0,255 251,255,0,255 15,15,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=160FA798 geom=16104080 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=160FA798 geom=16104080 decl=156EE300 hr=0x00000000 elementsHr=0x00000000 count=7 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=160FA798 geom=16104080 stream0=1541E200 hr0=0x00000000 offset0=0 stride0=44 stream1=1541EAA0 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=160FA798 geom=16104080 mesh=1 base=im_road_damage_03 tanVB=1541EAA0 tanDecl=156EE300 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=14FDFF20 tex1=14EEBEE0 tex2=14EEA7C0 tex3=14FDFF20 tex4=14FDFF20
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FA798 geom=16104080 mesh=1 start=2646 prims=135 type=6 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=14FDFF20 tex1=14EEBEE0 tex2=14EEA7C0 tex3=14FDFF20 tex4=14FDFF20 blend=1 src=5 dst=6 alphaTest=1 zWrite=0 cull=2
+[MAT_DRAW_RESULT] mat=160FA798 geom=16104080 mesh=1 start=2646 prims=135 hr=0x00000000
+[MAT_ROUTE] mat=160FA7EC geom=16104080 mesh=2 start=3051 prims=114 base=dc_road_damage_dirt_002 type=6 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=14FDC8C0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=160FA7EC geom=16104080 base=dc_road_damage_dirt_002 verts=1447 palette=0x0 RGBAmin=0,0,0,255 RGBAmax=255,255,255,255 uniqueB=4 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=160FA7EC geom=16104080 firstRGBA=85,255,0,255 0,255,0,255 0,255,0,255 194,194,0,255 144,144,0,255 167,167,0,255 167,167,0,255 207,207,0,255 194,194,0,255 243,243,0,255 185,185,0,255 175,175,0,255 255,255,0,255 255,255,0,255 251,255,0,255 15,15,0,255
+[TINT_VERTEX_DECL_COLOR0] mat=160FA7EC geom=16104080 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=160FA7EC geom=16104080 decl=156EE300 hr=0x00000000 elementsHr=0x00000000 count=7 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=160FA7EC geom=16104080 stream0=1541E200 hr0=0x00000000 offset0=0 stride0=44 stream1=1541EAA0 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=160FA7EC geom=16104080 mesh=2 base=dc_road_damage_dirt_002 tanVB=1541EAA0 tanDecl=156EE300 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=14FDC8C0 tex1=14EE90A0 tex2=14EE9660 tex3=14FDC8C0 tex4=14FDC8C0
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FA7EC geom=16104080 mesh=2 start=3051 prims=114 type=6 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=14FDC8C0 tex1=14EE90A0 tex2=14EE9660 tex3=14FDC8C0 tex4=14FDC8C0 blend=1 src=5 dst=6 alphaTest=1 zWrite=0 cull=2
+[MAT_DRAW_RESULT] mat=160FA7EC geom=16104080 mesh=2 start=3051 prims=114 hr=0x00000000
+[MAT_ROUTE] mat=160FA840 geom=16104080 mesh=3 start=3393 prims=336 base=AC4BDBEC type=1 flags=0x00000000 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.000000 baseTex=158493A0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FA840 geom=16104080 mesh=3 start=3393 prims=336 type=1 flags=0x00000000 tint=0.000000 PS=0F475280 VS=00000000 tex0=158493A0 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[MAT_LOAD] mat=160FA8E8 type=5 flags=0x00000021 base=im_wall21 baseD3D=1538CCE0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FA93C type=5 flags=0x00000001 base=mh_rsn_whitewall_ind01 baseD3D=15843020 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FA990 type=0 flags=0x00000000 base=im_doors06 baseD3D=15389440 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FA9E4 type=0 flags=0x00000000 base=mc_door_0001 baseD3D=15842CC0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FAA38 type=5 flags=0x00000002 base=rsn_mh_sc3page02 baseD3D=1538AC80 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FAA8C type=0 flags=0x00000000 base=sm_signs_alley01 baseD3D=15842380 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FAAE0 type=4 flags=0x00000000 base=334D21EB baseD3D=1538CE20 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FAB34 type=5 flags=0x00000003 base=dt1_15_mh_fabricwindow_02 baseD3D=15849140 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FAB88 type=0 flags=0x00000000 base=rsn_mh_id_bluewall001 baseD3D=15849020 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FABDC type=1 flags=0x00000000 base=A71D8B4B baseD3D=158425C0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FAC30 type=0 flags=0x00000000 base=mh_rsn_sc1_02_ledges baseD3D=1538D3E0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FAC84 type=5 flags=0x00000003 base=os_ml_vngdoor_0001 baseD3D=15848DE0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FACD8 type=5 flags=0x00000015 base=im_roof06 baseD3D=158495E0 palName=sc1_01_leanprk_build2_pal palRW=160CAB94 palD3D=158434C0
+[MAT_LOAD] mat=160FAD2C type=5 flags=0x00000003 base=dch_metal01 baseD3D=15843600 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FAD80 type=5 flags=0x00000003 base=dch_metal01 baseD3D=15843600 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FADD4 type=5 flags=0x00000003 base=im_metal02 baseD3D=15843960 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FAE28 type=5 flags=0x00000001 base=sc1_01_lean_pork_branding baseD3D=15843160 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FAE7C type=5 flags=0x00000003 base=im_wood_panels_08 baseD3D=15842820 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FAED0 type=1 flags=0x00000000 base=81FA6420 baseD3D=15843280 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=160FA8E8 geom=16118A78 mesh=0 start=0 prims=1192 base=im_wall21 type=5 flags=0x00000021 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=1538CCE0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=16118A78 verts=12609 tris=8674 vb=1541D720 decl=156EE4A0
+[TINT_COLOR0_STATS] mat=160FA8E8 geom=16118A78 base=im_wall21 verts=12609 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=231,160,255,255 uniqueB=76 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=160FA8E8 geom=16118A78 firstRGBA=76,0,76,255 76,0,76,255 76,0,76,255 60,6,0,255 60,3,0,255 60,5,0,255 22,1,0,255 24,10,0,255 23,2,0,255 27,2,0,255 24,10,0,255 26,2,0,255 27,1,0,255 62,5,76,255 62,3,76,255 62,2,76,255
+[TINT_VERTEX_DECL_COLOR0] mat=160FA8E8 geom=16118A78 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=160FA8E8 geom=16118A78 decl=156EE4A0 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=160FA8E8 geom=16118A78 stream0=1541D5C0 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D720 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=160FA8E8 geom=16118A78 mesh=0 base=im_wall21 tanVB=1541D720 tanDecl=156EE4A0 tintSelector=0.000000 flags=0x00000021 PS=0F4750A0 VS=15140EC0 tex0=1538CCE0 tex1=1538ADC0 tex2=1538CCE0 tex3=1538CCE0 tex4=1538CCE0
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FA8E8 geom=16118A78 mesh=0 start=0 prims=1192 type=5 flags=0x00000021 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=1538CCE0 tex1=1538ADC0 tex2=1538CCE0 tex3=1538CCE0 tex4=1538CCE0 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=160FA8E8 geom=16118A78 mesh=0 start=0 prims=1192 hr=0x00000000
+[MAT_ROUTE] mat=160FA93C geom=16118A78 mesh=1 start=3576 prims=399 base=mh_rsn_whitewall_ind01 type=5 flags=0x00000001 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15843020 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=160FA93C geom=16118A78 base=mh_rsn_whitewall_ind01 verts=12609 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=231,160,255,255 uniqueB=76 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=160FA93C geom=16118A78 firstRGBA=76,0,76,255 76,0,76,255 76,0,76,255 60,6,0,255 60,3,0,255 60,5,0,255 22,1,0,255 24,10,0,255 23,2,0,255 27,2,0,255 24,10,0,255 26,2,0,255 27,1,0,255 62,5,76,255 62,3,76,255 62,2,76,255
+[TINT_VERTEX_DECL_COLOR0] mat=160FA93C geom=16118A78 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=160FA93C geom=16118A78 decl=156EE4A0 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=160FA93C geom=16118A78 stream0=1541D5C0 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D720 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=160FA93C geom=16118A78 mesh=1 base=mh_rsn_whitewall_ind01 tanVB=1541D720 tanDecl=156EE4A0 tintSelector=0.000000 flags=0x00000001 PS=0F4750A0 VS=15140EC0 tex0=15843020 tex1=15848940 tex2=15843020 tex3=15843020 tex4=15843020
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FA93C geom=16118A78 mesh=1 start=3576 prims=399 type=5 flags=0x00000001 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15843020 tex1=15848940 tex2=15843020 tex3=15843020 tex4=15843020 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=160FA93C geom=16118A78 mesh=1 start=3576 prims=399 hr=0x00000000
+[MAT_ROUTE] mat=160FA990 geom=16118A78 mesh=2 start=4773 prims=4 base=im_doors06 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15389440 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FA990 geom=16118A78 mesh=2 start=4773 prims=4 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15389440 tex1=00000000 tex2=00000000 tex3=15389440 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=160FA9E4 geom=16118A78 mesh=3 start=4785 prims=9 base=mc_door_0001 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15842CC0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FA9E4 geom=16118A78 mesh=3 start=4785 prims=9 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15842CC0 tex1=00000000 tex2=00000000 tex3=15842CC0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=160FAA38 geom=16118A78 mesh=4 start=4812 prims=27 base=rsn_mh_sc3page02 type=5 flags=0x00000002 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=1538AC80 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=160FAA38 geom=16118A78 base=rsn_mh_sc3page02 verts=12609 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=231,160,255,255 uniqueB=76 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=160FAA38 geom=16118A78 firstRGBA=76,0,76,255 76,0,76,255 76,0,76,255 60,6,0,255 60,3,0,255 60,5,0,255 22,1,0,255 24,10,0,255 23,2,0,255 27,2,0,255 24,10,0,255 26,2,0,255 27,1,0,255 62,5,76,255 62,3,76,255 62,2,76,255
+[TINT_VERTEX_DECL_COLOR0] mat=160FAA38 geom=16118A78 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=160FAA38 geom=16118A78 decl=156EE4A0 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=160FAA38 geom=16118A78 stream0=1541D5C0 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D720 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=160FAA38 geom=16118A78 mesh=4 base=rsn_mh_sc3page02 tanVB=1541D720 tanDecl=156EE4A0 tintSelector=0.000000 flags=0x00000002 PS=0F4750A0 VS=15140EC0 tex0=1538AC80 tex1=1538AC80 tex2=1538AEE0 tex3=1538AC80 tex4=1538AC80
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FAA38 geom=16118A78 mesh=4 start=4812 prims=27 type=5 flags=0x00000002 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=1538AC80 tex1=1538AC80 tex2=1538AEE0 tex3=1538AC80 tex4=1538AC80 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=160FAA38 geom=16118A78 mesh=4 start=4812 prims=27 hr=0x00000000
+[MAT_ROUTE] mat=160FAA8C geom=16118A78 mesh=5 start=4893 prims=20 base=sm_signs_alley01 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15842380 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FAA8C geom=16118A78 mesh=5 start=4893 prims=20 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15842380 tex1=00000000 tex2=00000000 tex3=15842380 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=160FAAE0 geom=16118A78 mesh=6 start=4953 prims=548 base=334D21EB type=4 flags=0x00000000 routeCandidate=CUTOUT_PS_CANDIDATE tintSelector=0.000000 baseTex=1538CE20 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FAAE0 geom=16118A78 mesh=6 start=4953 prims=548 type=4 flags=0x00000000 tint=0.000000 PS=0F475820 VS=00000000 tex0=1538CE20 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_ROUTE] mat=160FAB34 geom=16118A78 mesh=7 start=6597 prims=80 base=dt1_15_mh_fabricwindow_02 type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15849140 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=160FAB34 geom=16118A78 base=dt1_15_mh_fabricwindow_02 verts=12609 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=231,160,255,255 uniqueB=76 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=160FAB34 geom=16118A78 firstRGBA=76,0,76,255 76,0,76,255 76,0,76,255 60,6,0,255 60,3,0,255 60,5,0,255 22,1,0,255 24,10,0,255 23,2,0,255 27,2,0,255 24,10,0,255 26,2,0,255 27,1,0,255 62,5,76,255 62,3,76,255 62,2,76,255
+[TINT_VERTEX_DECL_COLOR0] mat=160FAB34 geom=16118A78 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=160FAB34 geom=16118A78 decl=156EE4A0 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=160FAB34 geom=16118A78 stream0=1541D5C0 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D720 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=160FAB34 geom=16118A78 mesh=7 base=dt1_15_mh_fabricwindow_02 tanVB=1541D720 tanDecl=156EE4A0 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=15849140 tex1=15843840 tex2=15848CA0 tex3=15849140 tex4=15849140
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FAB34 geom=16118A78 mesh=7 start=6597 prims=80 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15849140 tex1=15843840 tex2=15848CA0 tex3=15849140 tex4=15849140 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=160FAB34 geom=16118A78 mesh=7 start=6597 prims=80 hr=0x00000000
+[MAT_ROUTE] mat=160FAB88 geom=16118A78 mesh=8 start=6837 prims=220 base=rsn_mh_id_bluewall001 type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15849020 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FAB88 geom=16118A78 mesh=8 start=6837 prims=220 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15849020 tex1=00000000 tex2=00000000 tex3=15849020 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=160FABDC geom=16118A78 mesh=9 start=7497 prims=6 base=A71D8B4B type=1 flags=0x00000000 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.000000 baseTex=158425C0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FABDC geom=16118A78 mesh=9 start=7497 prims=6 type=1 flags=0x00000000 tint=0.000000 PS=0F475280 VS=00000000 tex0=158425C0 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[MAT_ROUTE] mat=160FAC30 geom=16118A78 mesh=10 start=7515 prims=3301 base=mh_rsn_sc1_02_ledges type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=1538D3E0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FAC30 geom=16118A78 mesh=10 start=7515 prims=3301 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=1538D3E0 tex1=00000000 tex2=00000000 tex3=1538D3E0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=160FAC84 geom=16118A78 mesh=11 start=17418 prims=24 base=os_ml_vngdoor_0001 type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15848DE0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=160FAC84 geom=16118A78 base=os_ml_vngdoor_0001 verts=12609 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=231,160,255,255 uniqueB=76 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=160FAC84 geom=16118A78 firstRGBA=76,0,76,255 76,0,76,255 76,0,76,255 60,6,0,255 60,3,0,255 60,5,0,255 22,1,0,255 24,10,0,255 23,2,0,255 27,2,0,255 24,10,0,255 26,2,0,255 27,1,0,255 62,5,76,255 62,3,76,255 62,2,76,255
+[TINT_VERTEX_DECL_COLOR0] mat=160FAC84 geom=16118A78 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=160FAC84 geom=16118A78 decl=156EE4A0 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=160FAC84 geom=16118A78 stream0=1541D5C0 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D720 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=160FAC84 geom=16118A78 mesh=11 base=os_ml_vngdoor_0001 tanVB=1541D720 tanDecl=156EE4A0 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=15848DE0 tex1=15843E00 tex2=15849840 tex3=15848DE0 tex4=15848DE0
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FAC84 geom=16118A78 mesh=11 start=17418 prims=24 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15848DE0 tex1=15843E00 tex2=15849840 tex3=15848DE0 tex4=15848DE0 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=160FAC84 geom=16118A78 mesh=11 start=17418 prims=24 hr=0x00000000
+[MAT_ROUTE] mat=160FACD8 geom=16118A78 mesh=12 start=17490 prims=936 base=im_roof06 type=5 flags=0x00000015 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.031250 baseTex=158495E0 palName=sc1_01_leanprk_build2_pal palTex=158434C0 palDescHR=0x00000000 palSize=64x16 palFmt=21 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=160FACD8 geom=16118A78 base=im_roof06 verts=12609 palette=64x16 RGBAmin=15,0,0,255 RGBAmax=231,160,255,255 uniqueB=76 uniquePaletteColumns=40
+[TINT_COLOR0_SAMPLE] mat=160FACD8 geom=16118A78 firstRGBA=76,0,76,255 76,0,76,255 76,0,76,255 60,6,0,255 60,3,0,255 60,5,0,255 22,1,0,255 24,10,0,255 23,2,0,255 27,2,0,255 24,10,0,255 26,2,0,255 27,1,0,255 62,5,76,255 62,3,76,255 62,2,76,255
+[TINT_VERTEX_DECL_COLOR0] mat=160FACD8 geom=16118A78 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=160FACD8 geom=16118A78 decl=156EE4A0 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=160FACD8 geom=16118A78 stream0=1541D5C0 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D720 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=160FACD8 geom=16118A78 mesh=12 base=im_roof06 tanVB=1541D720 tanDecl=156EE4A0 tintSelector=0.031250 flags=0x00000015 PS=0F4750A0 VS=15140EC0 tex0=158495E0 tex1=158433A0 tex2=158495E0 tex3=158434C0 tex4=158495E0
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FACD8 geom=16118A78 mesh=12 start=17490 prims=936 type=5 flags=0x00000015 tint=0.031250 PS=0F4750A0 VS=15140EC0 tex0=158495E0 tex1=158433A0 tex2=158495E0 tex3=158434C0 tex4=158495E0 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=160FACD8 geom=16118A78 mesh=12 start=17490 prims=936 hr=0x00000000
+[MAT_ROUTE] mat=160FAD2C geom=16118A78 mesh=13 start=20298 prims=570 base=dch_metal01 type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15843600 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=160FAD2C geom=16118A78 base=dch_metal01 verts=12609 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=231,160,255,255 uniqueB=76 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=160FAD2C geom=16118A78 firstRGBA=76,0,76,255 76,0,76,255 76,0,76,255 60,6,0,255 60,3,0,255 60,5,0,255 22,1,0,255 24,10,0,255 23,2,0,255 27,2,0,255 24,10,0,255 26,2,0,255 27,1,0,255 62,5,76,255 62,3,76,255 62,2,76,255
+[TINT_VERTEX_DECL_COLOR0] mat=160FAD2C geom=16118A78 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=160FAD2C geom=16118A78 decl=156EE4A0 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=160FAD2C geom=16118A78 stream0=1541D5C0 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D720 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=160FAD2C geom=16118A78 mesh=13 base=dch_metal01 tanVB=1541D720 tanDecl=156EE4A0 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=15843600 tex1=15843AA0 tex2=15843720 tex3=15843600 tex4=15843600
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FAD2C geom=16118A78 mesh=13 start=20298 prims=570 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15843600 tex1=15843AA0 tex2=15843720 tex3=15843600 tex4=15843600 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=160FAD2C geom=16118A78 mesh=13 start=20298 prims=570 hr=0x00000000
+[MAT_ROUTE] mat=160FAD80 geom=16118A78 mesh=14 start=22008 prims=314 base=dch_metal01 type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15843600 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=160FAD80 geom=16118A78 base=dch_metal01 verts=12609 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=231,160,255,255 uniqueB=76 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=160FAD80 geom=16118A78 firstRGBA=76,0,76,255 76,0,76,255 76,0,76,255 60,6,0,255 60,3,0,255 60,5,0,255 22,1,0,255 24,10,0,255 23,2,0,255 27,2,0,255 24,10,0,255 26,2,0,255 27,1,0,255 62,5,76,255 62,3,76,255 62,2,76,255
+[TINT_VERTEX_DECL_COLOR0] mat=160FAD80 geom=16118A78 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=160FAD80 geom=16118A78 decl=156EE4A0 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=160FAD80 geom=16118A78 stream0=1541D5C0 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D720 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=160FAD80 geom=16118A78 mesh=14 base=dch_metal01 tanVB=1541D720 tanDecl=156EE4A0 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=15843600 tex1=15843AA0 tex2=15843720 tex3=15843600 tex4=15843600
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FAD80 geom=16118A78 mesh=14 start=22008 prims=314 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15843600 tex1=15843AA0 tex2=15843720 tex3=15843600 tex4=15843600 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=160FAD80 geom=16118A78 mesh=14 start=22008 prims=314 hr=0x00000000
+[MAT_ROUTE] mat=160FADD4 geom=16118A78 mesh=15 start=22950 prims=710 base=im_metal02 type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15843960 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=160FADD4 geom=16118A78 base=im_metal02 verts=12609 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=231,160,255,255 uniqueB=76 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=160FADD4 geom=16118A78 firstRGBA=76,0,76,255 76,0,76,255 76,0,76,255 60,6,0,255 60,3,0,255 60,5,0,255 22,1,0,255 24,10,0,255 23,2,0,255 27,2,0,255 24,10,0,255 26,2,0,255 27,1,0,255 62,5,76,255 62,3,76,255 62,2,76,255
+[TINT_VERTEX_DECL_COLOR0] mat=160FADD4 geom=16118A78 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=160FADD4 geom=16118A78 decl=156EE4A0 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=160FADD4 geom=16118A78 stream0=1541D5C0 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D720 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=160FADD4 geom=16118A78 mesh=15 base=im_metal02 tanVB=1541D720 tanDecl=156EE4A0 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=15843960 tex1=15841A40 tex2=158424A0 tex3=15843960 tex4=15843960
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FADD4 geom=16118A78 mesh=15 start=22950 prims=710 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15843960 tex1=15841A40 tex2=158424A0 tex3=15843960 tex4=15843960 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=160FADD4 geom=16118A78 mesh=15 start=22950 prims=710 hr=0x00000000
+[MAT_ROUTE] mat=160FAE28 geom=16118A78 mesh=16 start=25080 prims=72 base=sc1_01_lean_pork_branding type=5 flags=0x00000001 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15843160 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=160FAE28 geom=16118A78 base=sc1_01_lean_pork_branding verts=12609 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=231,160,255,255 uniqueB=76 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=160FAE28 geom=16118A78 firstRGBA=76,0,76,255 76,0,76,255 76,0,76,255 60,6,0,255 60,3,0,255 60,5,0,255 22,1,0,255 24,10,0,255 23,2,0,255 27,2,0,255 24,10,0,255 26,2,0,255 27,1,0,255 62,5,76,255 62,3,76,255 62,2,76,255
+[TINT_VERTEX_DECL_COLOR0] mat=160FAE28 geom=16118A78 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=160FAE28 geom=16118A78 decl=156EE4A0 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=160FAE28 geom=16118A78 stream0=1541D5C0 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D720 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=160FAE28 geom=16118A78 mesh=16 base=sc1_01_lean_pork_branding tanVB=1541D720 tanDecl=156EE4A0 tintSelector=0.000000 flags=0x00000001 PS=0F4750A0 VS=15140EC0 tex0=15843160 tex1=15842240 tex2=15843160 tex3=15843160 tex4=15843160
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FAE28 geom=16118A78 mesh=16 start=25080 prims=72 type=5 flags=0x00000001 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15843160 tex1=15842240 tex2=15843160 tex3=15843160 tex4=15843160 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=160FAE28 geom=16118A78 mesh=16 start=25080 prims=72 hr=0x00000000
+[MAT_ROUTE] mat=160FAE7C geom=16118A78 mesh=17 start=25296 prims=232 base=im_wood_panels_08 type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15842820 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TINT_COLOR0_STATS] mat=160FAE7C geom=16118A78 base=im_wood_panels_08 verts=12609 palette=0x0 RGBAmin=15,0,0,255 RGBAmax=231,160,255,255 uniqueB=76 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=160FAE7C geom=16118A78 firstRGBA=76,0,76,255 76,0,76,255 76,0,76,255 60,6,0,255 60,3,0,255 60,5,0,255 22,1,0,255 24,10,0,255 23,2,0,255 27,2,0,255 24,10,0,255 26,2,0,255 27,1,0,255 62,5,76,255 62,3,76,255 62,2,76,255
+[TINT_VERTEX_DECL_COLOR0] mat=160FAE7C geom=16118A78 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=160FAE7C geom=16118A78 decl=156EE4A0 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=160FAE7C geom=16118A78 stream0=1541D5C0 hr0=0x00000000 offset0=0 stride0=36 stream1=1541D720 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=160FAE7C geom=16118A78 mesh=17 base=im_wood_panels_08 tanVB=1541D720 tanDecl=156EE4A0 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=15842820 tex1=15842240 tex2=15842120 tex3=15842820 tex4=15842820
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FAE7C geom=16118A78 mesh=17 start=25296 prims=232 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15842820 tex1=15842240 tex2=15842120 tex3=15842820 tex4=15842820 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=160FAE7C geom=16118A78 mesh=17 start=25296 prims=232 hr=0x00000000
+[MAT_ROUTE] mat=160FAED0 geom=16118A78 mesh=18 start=25992 prims=10 base=81FA6420 type=1 flags=0x00000000 routeCandidate=DECAL_ALPHA_PS_CANDIDATE tintSelector=0.000000 baseTex=15843280 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FAED0 geom=16118A78 mesh=18 start=25992 prims=10 type=1 flags=0x00000000 tint=0.000000 PS=0F475280 VS=00000000 tex0=15843280 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=0 zWrite=0 cull=1
+[MAT_LOAD] mat=160FBC98 type=7 flags=0x00000000 base=cable baseD3D=14FDCB00 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=160FBC98 geom=13B5C0B8 mesh=0 start=0 prims=12 base=cable type=7 flags=0x00000000 routeCandidate=CABLE_CANDIDATE tintSelector=0.000000 baseTex=14FDCB00 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FBC98 geom=13B5C0B8 mesh=0 start=0 prims=12 type=7 flags=0x00000000 tint=0.000000 PS=0F475320 VS=15142BC0 tex0=14FDCB00 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_LOAD] mat=160FBD40 type=7 flags=0x00000000 base=cable baseD3D=14FDCB00 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=160FBD40 geom=13B5B0C8 mesh=0 start=0 prims=12 base=cable type=7 flags=0x00000000 routeCandidate=CABLE_CANDIDATE tintSelector=0.000000 baseTex=14FDCB00 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FBD40 geom=13B5B0C8 mesh=0 start=0 prims=12 type=7 flags=0x00000000 tint=0.000000 PS=0F475320 VS=15142BC0 tex0=14FDCB00 tex1=00000000 tex2=00000000 tex3=00000000 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=1
+[MAT_LOAD] mat=160FBDE8 type=0 flags=0x00000000 base=prop_boxpile_07d baseD3D=15845080 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=160FBDE8 geom=161CE758 mesh=0 start=0 prims=452 base=prop_boxpile_07d type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15845080 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FBDE8 geom=161CE758 mesh=0 start=0 prims=452 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15845080 tex1=00000000 tex2=00000000 tex3=15845080 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD] mat=160FBE90 type=5 flags=0x00000017 base=prop_bollard_01a baseD3D=158459C0 palName=prop_bollard_02a_pal palRW=160CAD60 palD3D=158452E0
+[MAT_ROUTE] mat=160FBE90 geom=161CB8A0 mesh=0 start=0 prims=166 base=prop_bollard_01a type=5 flags=0x00000017 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.031250 baseTex=158459C0 palName=prop_bollard_02a_pal palTex=158452E0 palDescHR=0x00000000 palSize=64x16 palFmt=21 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=161CB8A0 verts=249 tris=166 vb=1541E420 decl=1558D100
+[TINT_COLOR0_STATS] mat=160FBE90 geom=161CB8A0 base=prop_bollard_01a verts=249 palette=64x16 RGBAmin=0,70,70,255 RGBAmax=0,210,210,255 uniqueB=21 uniquePaletteColumns=12
+[TINT_COLOR0_SAMPLE] mat=160FBE90 geom=161CB8A0 firstRGBA=0,76,76,255 0,76,76,255 0,76,76,255 0,76,76,255 0,72,72,255 0,72,72,255 0,72,72,255 0,72,72,255 0,71,71,255 0,71,71,255 0,71,71,255 0,71,71,255 0,71,71,255 0,71,71,255 0,71,71,255 0,71,71,255
+[TINT_VERTEX_DECL_COLOR0] mat=160FBE90 geom=161CB8A0 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=160FBE90 geom=161CB8A0 decl=1558D100 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=160FBE90 geom=161CB8A0 stream0=1541E860 hr0=0x00000000 offset0=0 stride0=36 stream1=1541E420 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=160FBE90 geom=161CB8A0 mesh=0 base=prop_bollard_01a tanVB=1541E420 tanDecl=1558D100 tintSelector=0.031250 flags=0x00000017 PS=0F4750A0 VS=15140EC0 tex0=158459C0 tex1=15843F40 tex2=15845400 tex3=158452E0 tex4=158459C0
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FBE90 geom=161CB8A0 mesh=0 start=0 prims=166 type=5 flags=0x00000017 tint=0.031250 PS=0F4750A0 VS=15140EC0 tex0=158459C0 tex1=15843F40 tex2=15845400 tex3=158452E0 tex4=158459C0 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=160FBE90 geom=161CB8A0 mesh=0 start=0 prims=166 hr=0x00000000
+[MAT_LOAD_NO_BASE] mat=160FBF38 type=0 flags=0x00000010 texture=00000000 raster=00000000 palName=prop_pallet_01a
+[MAT_LOAD] mat=160FBFE0 type=5 flags=0x00000003 base=prop_fncsec_03_block baseD3D=15847DA0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FC034 type=0 flags=0x00000001 base=D6E2BDBD baseD3D=158485C0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=160FBFE0 geom=162181F8 mesh=0 start=0 prims=208 base=prop_fncsec_03_block type=5 flags=0x00000003 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15847DA0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=162181F8 verts=227 tris=232 vb=1541E4E0 decl=1558D2A0
+[TINT_COLOR0_STATS] mat=160FBFE0 geom=162181F8 base=prop_fncsec_03_block verts=227 palette=0x0 RGBAmin=76,76,76,255 RGBAmax=226,226,226,255 uniqueB=39 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=160FBFE0 geom=162181F8 firstRGBA=140,140,140,255 144,144,144,255 136,136,136,255 118,118,118,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255 118,118,118,255 140,140,140,255 76,76,76,255 76,76,76,255 76,76,76,255 76,76,76,255
+[TINT_VERTEX_DECL_COLOR0] mat=160FBFE0 geom=162181F8 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=160FBFE0 geom=162181F8 decl=1558D2A0 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=160FBFE0 geom=162181F8 stream0=1541E860 hr0=0x00000000 offset0=0 stride0=36 stream1=1541E4E0 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=160FBFE0 geom=162181F8 mesh=0 base=prop_fncsec_03_block tanVB=1541E4E0 tanDecl=1558D2A0 tintSelector=0.000000 flags=0x00000003 PS=0F4750A0 VS=15140EC0 tex0=15847DA0 tex1=158461E0 tex2=158442A0 tex3=15847DA0 tex4=15847DA0
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FBFE0 geom=162181F8 mesh=0 start=0 prims=208 type=5 flags=0x00000003 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15847DA0 tex1=158461E0 tex2=158442A0 tex3=15847DA0 tex4=15847DA0 blend=0 src=5 dst=6 alphaTest=0 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=160FBFE0 geom=162181F8 mesh=0 start=0 prims=208 hr=0x00000000
+[MAT_ROUTE] mat=160FC034 geom=162181F8 mesh=1 start=624 prims=24 base=D6E2BDBD type=0 flags=0x00000001 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=158485C0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FC034 geom=162181F8 mesh=1 start=624 prims=24 type=0 flags=0x00000001 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=158485C0 tex1=00000000 tex2=00000000 tex3=158485C0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_LOAD] mat=160FC184 type=5 flags=0x00000000 base=prop_wall_light_02a baseD3D=15847340 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FC1D8 type=0 flags=0x00000000 base=7927B16A baseD3D=158468E0 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FC22C type=0 flags=0x00000000 base=prop_wall_light_02a baseD3D=15847340 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_LOAD] mat=160FC280 type=0 flags=0x00000000 base=prop_wall_light_02a baseD3D=15847340 palName=<none> palRW=00000000 palD3D=00000000
+[MAT_ROUTE] mat=160FC184 geom=1621AF78 mesh=0 start=0 prims=146 base=prop_wall_light_02a type=5 flags=0x00000000 routeCandidate=NORMAL_SPEC_CANDIDATE tintSelector=0.000000 baseTex=15847340 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[TANGENT_CREATED] geom=1621AF78 verts=317 tris=170 vb=1541E7C0 decl=1558CF60
+[TINT_COLOR0_STATS] mat=160FC184 geom=1621AF78 base=prop_wall_light_02a verts=317 palette=0x0 RGBAmin=76,76,76,255 RGBAmax=246,246,246,255 uniqueB=39 uniquePaletteColumns=0
+[TINT_COLOR0_SAMPLE] mat=160FC184 geom=1621AF78 firstRGBA=245,245,245,255 76,76,76,255 245,245,245,255 76,76,76,255 76,76,76,255 148,148,148,255 128,128,128,255 76,76,76,255 127,127,127,255 76,76,76,255 76,76,76,255 125,125,125,255 245,245,245,255 169,169,169,255 246,246,246,255 128,128,128,255
+[TINT_VERTEX_DECL_COLOR0] mat=160FC184 geom=1621AF78 stream=0 offset=24 type=4 method=0
+[TINT_VERTEX_DECL] mat=160FC184 geom=1621AF78 decl=1558CF60 hr=0x00000000 elementsHr=0x00000000 count=6 hasColor0=1
+[TINT_VERTEX_STREAMS] mat=160FC184 geom=1621AF78 stream0=1541E860 hr0=0x00000000 offset0=0 stride0=36 stream1=1541E7C0 hr1=0x00000000 offset1=0 stride1=16
+[MAT_ACTIVE_NORMAL] mat=160FC184 geom=1621AF78 mesh=0 base=prop_wall_light_02a tanVB=1541E7C0 tanDecl=1558CF60 tintSelector=0.000000 flags=0x00000000 PS=0F4750A0 VS=15140EC0 tex0=15847340 tex1=15847340 tex2=15847340 tex3=15847340 tex4=15847340
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FC184 geom=1621AF78 mesh=0 start=0 prims=146 type=5 flags=0x00000000 tint=0.000000 PS=0F4750A0 VS=15140EC0 tex0=15847340 tex1=15847340 tex2=15847340 tex3=15847340 tex4=15847340 blend=0 src=5 dst=6 alphaTest=0 zWrite=1 cull=2
+[MAT_DRAW_RESULT] mat=160FC184 geom=1621AF78 mesh=0 start=0 prims=146 hr=0x00000000
+[MAT_ROUTE] mat=160FC1D8 geom=1621AF78 mesh=1 start=438 prims=2 base=7927B16A type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=158468E0 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FC1D8 geom=1621AF78 mesh=1 start=438 prims=2 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=158468E0 tex1=00000000 tex2=00000000 tex3=158468E0 tex4=00000000 blend=1 src=5 dst=6 alphaTest=1 zWrite=1 cull=2
+[MAT_ROUTE] mat=160FC22C geom=1621AF78 mesh=2 start=444 prims=18 base=prop_wall_light_02a type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15847340 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FC22C geom=1621AF78 mesh=2 start=444 prims=18 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15847340 tex1=00000000 tex2=00000000 tex3=15847340 tex4=00000000 blend=0 src=5 dst=6 alphaTest=0 zWrite=1 cull=2
+[MAT_ROUTE] mat=160FC280 geom=1621AF78 mesh=3 start=498 prims=4 base=prop_wall_light_02a type=0 flags=0x00000000 routeCandidate=DEFAULT_PS_CANDIDATE tintSelector=0.000000 baseTex=15847340 palName=<none> palTex=00000000 palDescHR=0x80004005 palSize=0x0 palFmt=0 prePS=00000000 preVS=00000000
+[MAT_PIPELINE_BEFORE_DRAW] mat=160FC280 geom=1621AF78 mesh=3 start=498 prims=4 type=0 flags=0x00000000 tint=0.000000 PS=0F4755A0 VS=00000000 tex0=15847340 tex1=00000000 tex2=00000000 tex3=15847340 tex4=00000000 blend=0 src=5 dst=6 alphaTest=0 zWrite=1 cull=2
