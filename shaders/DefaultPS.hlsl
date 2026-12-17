@@ -16,7 +16,7 @@ float4 main(PS_INPUT input) : COLOR
     float3 baseColor = texColor.rgb * ao;
 
  if (g_Flags.z > 0.5f) {
-     float palU = input.vertColor.b;
+     float palU = (input.vertColor.b * 255.0f + 0.5f) / 64.0f;
      float palV = saturate(g_Flags.w);
 
      float3 palSample = tex2D(texPalette, float2(palU, palV)).rgb;
