@@ -5,6 +5,7 @@
 #include <d3d9.h>
 #include <vector>
 #include <cstring>
+#include <cstdio>
 #include <unordered_set>
 #include "TangentGenerator.h"
 #include <d3dx9.h>
