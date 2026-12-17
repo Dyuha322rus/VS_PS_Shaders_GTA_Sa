@@ -18,6 +18,8 @@ float4 main(PS_INPUT input) : COLOR
  if (g_Flags.z > 0.5f) {
      float palU = (input.vertColor.b * 255.0f + 0.5f) / 64.0f;
      float palV = saturate(g_Flags.w);
+     float rowIndex = floor(palV * 16.0f) / 15.0f;
+     return float4(input.vertColor.b, rowIndex, 0.0f, texColor.a); // TEMP TINT INPUT TEST
 
      float3 palSample = tex2D(texPalette, float2(palU, palV)).rgb;
 
