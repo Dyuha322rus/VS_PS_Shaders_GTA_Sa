@@ -47,6 +47,7 @@ float4 main(PS_INPUT input) : COLOR
 
     float3 baseColor;
     if (g_Flags.z > 0.5f) {
+        return float4(0.0f, 1.0f, 0.0f, diffTex.a); // TEMP TINT ROUTE TEST
 	float palU = (input.vertColor.b * 255.0f + 0.5f) / 64.0f;
 	float palV = saturate(g_Flags.w);
 
