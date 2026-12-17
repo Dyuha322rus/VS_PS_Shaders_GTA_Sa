@@ -221,6 +221,157 @@ static void LogTintVertexInput(IDirect3DDevice9* device, RpGeometry* geom,
     if (stream1) stream1->Release();
 }
 
+
+
+// Read-only diagnostics for the exact indexed draw. This never changes render state or buffer contents.
+static void LogIndexedTintBuffer(
+    IDirect3DDevice9* device, RpMaterial* material, RpGeometry* geom, int meshIndex,
+    D3DPRIMITIVETYPE primitiveType, INT baseVertexIndex, UINT minVertexIndex,
+    UINT numVertices, UINT startIndex, UINT primCount)
+{
+    if (!device) return;
+
+    IDirect3DIndexBuffer9* indexBuffer = nullptr;
+    HRESULT getIbHr = device->GetIndices(&indexBuffer);
+    if (FAILED(getIbHr) || !indexBuffer) {
+        WriteLog("[TINT_GPU_IB] mat=%p geom=%p mesh=%d getHr=0x%08X ib=NULL",
+            material, geom, meshIndex, (unsigned int)getIbHr);
+        return;
+    }
+
+    D3DINDEXBUFFER_DESC ibDesc = {};
+    HRESULT ibDescHr = indexBuffer->GetDesc(&ibDesc);
+    UINT indexSize = (ibDesc.Format == D3DFMT_INDEX16) ? 2u :
+        ((ibDesc.Format == D3DFMT_INDEX32) ? 4u : 0u);
+    UINT indexCount = 0;
+    if (primitiveType == D3DPT_TRIANGLELIST) indexCount = primCount * 3u;
+    else if (primitiveType == D3DPT_TRIANGLESTRIP || primitiveType == D3DPT_TRIANGLEFAN)
+        indexCount = primCount + 2u;
+    else if (primitiveType == D3DPT_LINELIST) indexCount = primCount * 2u;
+    else if (primitiveType == D3DPT_LINESTRIP) indexCount = primCount + 1u;
+    else if (primitiveType == D3DPT_POINTLIST) indexCount = primCount;
+
+    WriteLog("[TINT_GPU_IB] mat=%p geom=%p mesh=%d type=%u baseVertex=%d minVertex=%u numVertices=%u startIndex=%u primCount=%u ib=%p descHr=0x%08X format=%u size=%u indices=%u",
+        material, geom, meshIndex, (unsigned int)primitiveType, baseVertexIndex,
+        minVertexIndex, numVertices, startIndex, primCount, indexBuffer,
+        (unsigned int)ibDescHr, (unsigned int)ibDesc.Format, ibDesc.Size, indexCount);
+
+    if (FAILED(ibDescHr) || !indexSize || !indexCount ||
+        startIndex > (UINT_MAX / indexSize) ||
+        (unsigned long long)(startIndex + (unsigned long long)indexCount) * indexSize > ibDesc.Size) {
+        WriteLog("[TINT_GPU_IB_READ] mat=%p status=INVALID_RANGE", material);
+        indexBuffer->Release();
+        return;
+    }
+
+    const UINT sampleCount = (indexCount < 96u) ? indexCount : 96u;
+    const UINT byteOffset = startIndex * indexSize;
+    const UINT byteCount = sampleCount * indexSize;
+    void* indexData = nullptr;
+    HRESULT lockIbHr = indexBuffer->Lock(byteOffset, byteCount, &indexData, D3DLOCK_READONLY);
+    if (FAILED(lockIbHr) || !indexData) {
+        WriteLog("[TINT_GPU_IB_READ] mat=%p lockHr=0x%08X status=LOCK_FAILED",
+            material, (unsigned int)lockIbHr);
+        indexBuffer->Release();
+        return;
+    }
+
+    IDirect3DVertexBuffer9* vertexBuffer = nullptr;
+    UINT streamOffset = 0, stride = 0;
+    HRESULT getVbHr = device->GetStreamSource(0, &vertexBuffer, &streamOffset, &stride);
+    D3DVERTEXBUFFER_DESC vbDesc = {};
+    HRESULT vbDescHr = (vertexBuffer) ? vertexBuffer->GetDesc(&vbDesc) : E_POINTER;
+    void* vertexData = nullptr;
+    HRESULT lockVbHr = E_FAIL;
+    if (vertexBuffer && SUCCEEDED(vbDescHr) && stride >= 28u) {
+        unsigned long long firstByte = (unsigned long long)streamOffset +
+            (unsigned long long)baseVertexIndex * stride + 24u;
+        unsigned long long lastByte = firstByte;
+        bool rangeValid = firstByte <= vbDesc.Size;
+        const unsigned char* rawIndices = (const unsigned char*)indexData;
+        unsigned int minEffective = UINT_MAX, maxEffective = 0;
+        for (UINT i = 0; i < sampleCount; ++i) {
+            unsigned int rawIndex = 0;
+            if (indexSize == 2u) {
+                unsigned short v;
+                memcpy(&v, rawIndices + i * 2u, 2u);
+                rawIndex = v;
+            } else {
+                memcpy(&rawIndex, rawIndices + i * 4u, 4u);
+            }
+            long long effective = (long long)baseVertexIndex + rawIndex;
+            if (effective < 0 || effective > UINT_MAX) { rangeValid = false; continue; }
+            if ((unsigned int)effective < minEffective) minEffective = (unsigned int)effective;
+            if ((unsigned int)effective > maxEffective) maxEffective = (unsigned int)effective;
+        }
+        if (minEffective != UINT_MAX) {
+            firstByte = (unsigned long long)streamOffset + (unsigned long long)minEffective * stride + 24u;
+            lastByte = (unsigned long long)streamOffset + (unsigned long long)maxEffective * stride + 28u;
+            rangeValid = rangeValid && lastByte <= vbDesc.Size;
+        }
+        if (rangeValid && minEffective != UINT_MAX && lastByte > firstByte) {
+            // Lock the full vertex buffer to avoid assumptions about the driver's range-lock alignment.
+            lockVbHr = vertexBuffer->Lock(0, 0, &vertexData, D3DLOCK_READONLY);
+            if (SUCCEEDED(lockVbHr) && vertexData) {
+                char samples[1024] = {};
+                size_t used = 0;
+                unsigned int colorMinB = 255, colorMaxB = 0, uniqueB = 0;
+                unsigned char seenB[256] = {};
+                for (UINT i = 0; i < sampleCount; ++i) {
+                    unsigned int rawIndex = 0;
+                    if (indexSize == 2u) {
+                        unsigned short v;
+                        memcpy(&v, rawIndices + i * 2u, 2u);
+                        rawIndex = v;
+                    } else memcpy(&rawIndex, rawIndices + i * 4u, 4u);
+                    long long effective = (long long)baseVertexIndex + rawIndex;
+                    if (effective < 0 || (unsigned long long)streamOffset +
+                        (unsigned long long)effective * stride + 28u > vbDesc.Size) continue;
+                    const unsigned char* p = (const unsigned char*)vertexData +
+                        streamOffset + (unsigned long long)effective * stride + 24u;
+                    // Preserve raw memory byte order and DWORD so D3DCOLOR/RwRGBA layout is unambiguous.
+                    unsigned int packed = 0;
+                    memcpy(&packed, p, 4u);
+                    unsigned int b = p[2];
+                    if (b < colorMinB) colorMinB = b;
+                    if (b > colorMaxB) colorMaxB = b;
+                    if (!seenB[b]) { seenB[b] = 1; ++uniqueB; }
+                    if (i < 16u) {
+                        int n = snprintf(samples + used, sizeof(samples) - used,
+                            "%sidx=%u/v=%lld/bytes=%02X-%02X-%02X-%02X/dword=%08X",
+                            i ? " " : "", rawIndex, effective, p[0], p[1], p[2], p[3], packed);
+                        if (n > 0 && (size_t)n < sizeof(samples) - used) used += (size_t)n;
+                    }
+                }
+                WriteLog("[TINT_GPU_VB_READ] mat=%p geom=%p mesh=%d vb=%p getHr=0x%08X descHr=0x%08X lockHr=0x%08X pool=%u usage=0x%08X size=%u streamOffset=%u stride=%u colorOffset=24 sampleIndices=%u Bmin=%u Bmax=%u uniqueB=%u samples={%s}",
+                    material, geom, meshIndex, vertexBuffer, (unsigned int)getVbHr,
+                    (unsigned int)vbDescHr, (unsigned int)lockVbHr, (unsigned int)vbDesc.Pool,
+                    (unsigned int)vbDesc.Usage, vbDesc.Size, streamOffset, stride,
+                    sampleCount, colorMinB, colorMaxB, uniqueB, samples);
+                vertexBuffer->Unlock();
+            } else {
+                WriteLog("[TINT_GPU_VB_READ] mat=%p geom=%p mesh=%d vb=%p getHr=0x%08X descHr=0x%08X lockHr=0x%08X pool=%u usage=0x%08X size=%u streamOffset=%u stride=%u status=LOCK_FAILED",
+                    material, geom, meshIndex, vertexBuffer, (unsigned int)getVbHr,
+                    (unsigned int)vbDescHr, (unsigned int)lockVbHr,
+                    (unsigned int)vbDesc.Pool, (unsigned int)vbDesc.Usage,
+                    vbDesc.Size, streamOffset, stride);
+            }
+        } else {
+            WriteLog("[TINT_GPU_VB_READ] mat=%p geom=%p mesh=%d vb=%p status=VERTEX_RANGE_INVALID minEffective=%u maxEffective=%u size=%u streamOffset=%u stride=%u",
+                material, geom, meshIndex, vertexBuffer, minEffective, maxEffective,
+                vbDesc.Size, streamOffset, stride);
+        }
+    } else {
+        WriteLog("[TINT_GPU_VB_READ] mat=%p geom=%p mesh=%d vb=%p getHr=0x%08X descHr=0x%08X stride=%u status=NO_VB_OR_BAD_DESC",
+            material, geom, meshIndex, vertexBuffer, (unsigned int)getVbHr,
+            (unsigned int)vbDescHr, stride);
+    }
+
+    if (vertexBuffer) vertexBuffer->Release();
+    indexBuffer->Unlock();
+    indexBuffer->Release();
+}
+
 static std::vector<ActiveShaderEntry> g_ActiveShaders;
 static bool g_bIsCustomAtomic = false;
 
@@ -442,6 +593,8 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
                 device->SetVertexShader(g_pTerrainVS);
                 device->SetPixelShader(g_pTerrainBlendPS);
                 LogActivePipelineState("BEFORE_DRAW", device, matched, g_pCurrentGeometry, startIndex, primCount);
+                LogIndexedTintBuffer(device, matched.material, g_pCurrentGeometry, matched.meshIndex,
+                    Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
                 HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVertexIndex, NumVertices, startIndex, primCount);
                 for (int s = 1; s <= 9; s++) {
                     device->SetTexture(s, prevTex[s - 1]);
@@ -806,6 +959,16 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
                 device->SetPixelShaderConstantF(1, camPos, 1);
                 device->SetPixelShaderConstantF(2, sunDir, 1);
                 device->SetPixelShaderConstantF(3, flags, 1);
+                DWORD diagAddrU = 0, diagAddrV = 0, diagMin = 0, diagMag = 0, diagMip = 0;
+                device->GetSamplerState(3, D3DSAMP_ADDRESSU, &diagAddrU);
+                device->GetSamplerState(3, D3DSAMP_ADDRESSV, &diagAddrV);
+                device->GetSamplerState(3, D3DSAMP_MINFILTER, &diagMin);
+                device->GetSamplerState(3, D3DSAMP_MAGFILTER, &diagMag);
+                device->GetSamplerState(3, D3DSAMP_MIPFILTER, &diagMip);
+                WriteLog("[TINT_GPU_SHADER_INPUT] mat=%p geom=%p mesh=%d c3={%.6f,%.6f,%.6f,%.6f} sampler3={addrU=%u,addrV=%u,min=%u,mag=%u,mip=%u}",
+                    matched.material, g_pCurrentGeometry, matched.meshIndex,
+                    flags[0], flags[1], flags[2], flags[3],
+                    diagAddrU, diagAddrV, diagMin, diagMag, diagMip);
                 device->SetPixelShaderConstantF(4, decalMode, 1);
                 device->SetPixelShaderConstantF(5, detailParams, 1);
                 device->SetRenderState(D3DRS_COLORVERTEX, TRUE);
