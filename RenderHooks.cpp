@@ -102,6 +102,124 @@ static void LogActivePipelineState(const char* phase, IDirect3DDevice9* device,
     for (DWORD i = 0; i < 5; ++i) if (tex[i]) tex[i]->Release();
 }
 
+
+static void LogTintVertexInput(IDirect3DDevice9* device, RpGeometry* geom,
+    const ActiveShaderEntry& entry)
+{
+    if (!device || !geom) return;
+
+    static std::unordered_set<size_t> s_LoggedTintInputs;
+    size_t key = ((size_t)entry.material >> 4) ^ ((size_t)geom >> 7);
+    if (!s_LoggedTintInputs.insert(key).second) return;
+
+    const char* baseName = (entry.baseRwTex && entry.baseRwTex->name[0])
+        ? entry.baseRwTex->name : "<unnamed>";
+
+    D3DSURFACE_DESC paletteDesc;
+    memset(&paletteDesc, 0, sizeof(paletteDesc));
+    if (entry.paletteD3DTex && entry.paletteD3DTex->GetType() == D3DRTYPE_TEXTURE) {
+        ((IDirect3DTexture9*)entry.paletteD3DTex)->GetLevelDesc(0, &paletteDesc);
+    }
+
+    if (!geom->preLitLum || geom->numVertices <= 0) {
+        WriteLog("[TINT_COLOR0_STATS] mat=%p geom=%p base=%s verts=%d preLit=%p palette=%ux%u status=NO_PRELIT",
+            entry.material, geom, baseName, geom->numVertices, geom->preLitLum,
+            paletteDesc.Width, paletteDesc.Height);
+    }
+    else {
+        unsigned int minR = 255, minG = 255, minB = 255, minA = 255;
+        unsigned int maxR = 0, maxG = 0, maxB = 0, maxA = 0;
+        unsigned int uniqueB = 0;
+        unsigned char seenB[256] = {};
+        unsigned int uniquePaletteColumns = 0;
+        unsigned char seenColumns[256] = {};
+
+        for (int i = 0; i < geom->numVertices; ++i) {
+            const RwRGBA& c = geom->preLitLum[i];
+            minR = (c.red < minR) ? c.red : minR;
+            minG = (c.green < minG) ? c.green : minG;
+            minB = (c.blue < minB) ? c.blue : minB;
+            minA = (c.alpha < minA) ? c.alpha : minA;
+            maxR = (c.red > maxR) ? c.red : maxR;
+            maxG = (c.green > maxG) ? c.green : maxG;
+            maxB = (c.blue > maxB) ? c.blue : maxB;
+            maxA = (c.alpha > maxA) ? c.alpha : maxA;
+            if (!seenB[c.blue]) {
+                seenB[c.blue] = 1;
+                ++uniqueB;
+            }
+            if (paletteDesc.Width > 0) {
+                unsigned int column = ((unsigned int)c.blue * paletteDesc.Width) / 255u;
+                if (column >= paletteDesc.Width) column = paletteDesc.Width - 1;
+                if (column < 256 && !seenColumns[column]) {
+                    seenColumns[column] = 1;
+                    ++uniquePaletteColumns;
+                }
+            }
+        }
+
+        WriteLog("[TINT_COLOR0_STATS] mat=%p geom=%p base=%s verts=%d palette=%ux%u RGBAmin=%u,%u,%u,%u RGBAmax=%u,%u,%u,%u uniqueB=%u uniquePaletteColumns=%u",
+            entry.material, geom, baseName, geom->numVertices,
+            paletteDesc.Width, paletteDesc.Height,
+            minR, minG, minB, minA, maxR, maxG, maxB, maxA,
+            uniqueB, uniquePaletteColumns);
+
+        char sample[256] = {};
+        size_t used = 0;
+        int sampleCount = (geom->numVertices < 16) ? geom->numVertices : 16;
+        for (int i = 0; i < sampleCount; ++i) {
+            const RwRGBA& c = geom->preLitLum[i];
+            int written = snprintf(sample + used, sizeof(sample) - used,
+                "%s%u,%u,%u,%u", (i == 0) ? "" : " ",
+                c.red, c.green, c.blue, c.alpha);
+            if (written <= 0 || (size_t)written >= sizeof(sample) - used) break;
+            used += (size_t)written;
+        }
+        WriteLog("[TINT_COLOR0_SAMPLE] mat=%p geom=%p firstRGBA=%s",
+            entry.material, geom, sample);
+    }
+
+    IDirect3DVertexDeclaration9* decl = nullptr;
+    HRESULT declHr = device->GetVertexDeclaration(&decl);
+    if (FAILED(declHr) || !decl) {
+        WriteLog("[TINT_VERTEX_DECL] mat=%p geom=%p hr=0x%08X decl=NULL",
+            entry.material, geom, (unsigned int)declHr);
+    }
+    else {
+        D3DVERTEXELEMENT9 elements[32];
+        UINT count = 32;
+        HRESULT elementsHr = decl->GetDeclaration(elements, &count);
+        bool hasColor0 = false;
+        if (SUCCEEDED(elementsHr)) {
+            for (UINT i = 0; i < count && i < 32; ++i) {
+                const D3DVERTEXELEMENT9& e = elements[i];
+                if (e.Stream == 0xFF) break;
+                if (e.Usage == D3DDECLUSAGE_COLOR && e.UsageIndex == 0) {
+                    hasColor0 = true;
+                    WriteLog("[TINT_VERTEX_DECL_COLOR0] mat=%p geom=%p stream=%u offset=%u type=%u method=%u",
+                        entry.material, geom, (unsigned int)e.Stream,
+                        (unsigned int)e.Offset, (unsigned int)e.Type, (unsigned int)e.Method);
+                }
+            }
+        }
+        WriteLog("[TINT_VERTEX_DECL] mat=%p geom=%p decl=%p hr=0x%08X elementsHr=0x%08X count=%u hasColor0=%u",
+            entry.material, geom, decl, (unsigned int)declHr,
+            (unsigned int)elementsHr, count, hasColor0 ? 1u : 0u);
+        decl->Release();
+    }
+
+    IDirect3DVertexBuffer9* stream0 = nullptr;
+    IDirect3DVertexBuffer9* stream1 = nullptr;
+    UINT offset0 = 0, stride0 = 0, offset1 = 0, stride1 = 0;
+    HRESULT stream0Hr = device->GetStreamSource(0, &stream0, &offset0, &stride0);
+    HRESULT stream1Hr = device->GetStreamSource(1, &stream1, &offset1, &stride1);
+    WriteLog("[TINT_VERTEX_STREAMS] mat=%p geom=%p stream0=%p hr0=0x%08X offset0=%u stride0=%u stream1=%p hr1=0x%08X offset1=%u stride1=%u",
+        entry.material, geom, stream0, (unsigned int)stream0Hr, offset0, stride0,
+        stream1, (unsigned int)stream1Hr, offset1, stride1);
+    if (stream0) stream0->Release();
+    if (stream1) stream1->Release();
+}
+
 static std::vector<ActiveShaderEntry> g_ActiveShaders;
 static bool g_bIsCustomAtomic = false;
 
@@ -693,6 +811,7 @@ static HRESULT WINAPI Hooked_DrawIndexedPrimitive(
                 device->SetRenderState(D3DRS_DIFFUSEMATERIALSOURCE, D3DMCS_COLOR1);
                 device->SetVertexShader(g_pNormalVS);
                 device->SetPixelShader(g_pNormalSpecPS);
+                LogTintVertexInput(device, g_pCurrentGeometry, matched);
                 DWORD prevMin3 = 0, prevMag3 = 0, prevMip3 = 0;
                 device->GetSamplerState(3, D3DSAMP_MINFILTER, &prevMin3);
                 device->GetSamplerState(3, D3DSAMP_MAGFILTER, &prevMag3);
