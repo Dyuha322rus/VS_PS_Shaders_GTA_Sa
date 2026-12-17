@@ -6,6 +6,7 @@
 #include <vector>
 #include <cstring>
 #include <cstdio>
+#include <climits>
 #include <unordered_set>
 #include "TangentGenerator.h"
 #include <d3dx9.h>
@@ -962,7 +963,7 @@ HRESULT hr = g_OriginalDrawIndexedPrimitive(device, Type, BaseVertexIndex, MinVe
                 device->GetSamplerState(3, D3DSAMP_MINFILTER, &diagMin);
                 device->GetSamplerState(3, D3DSAMP_MAGFILTER, &diagMag);
                 device->GetSamplerState(3, D3DSAMP_MIPFILTER, &diagMip);
-                WriteLog("[TINT_GPU_SHADER_INPUT] mat=%p geom=%p mesh=%d c3={%.6f,%.6f,%.6f,%.6f} sampler3={addrU=%u,addrV=%u,min=%u,mag=%u,mip=%u}",
+                WriteLog("[TINT_GPU_SHADER_INPUT] mat=%p geom=%p mesh=%d c3={%.6f,%.6f,%.6f,%.6f} sampler3BeforeOverride={addrU=%u,addrV=%u,min=%u,mag=%u,mip=%u}",
                     matched.material, g_pCurrentGeometry, matched.meshIndex,
                     flags[0], flags[1], flags[2], flags[3],
                     diagAddrU, diagAddrV, diagMin, diagMag, diagMip);
