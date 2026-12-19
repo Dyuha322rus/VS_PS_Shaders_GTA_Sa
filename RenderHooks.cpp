@@ -836,6 +836,50 @@ static void __cdecl Hooked_RwD3D9DefaultRenderCallBack(RwResEntry* repEntry, voi
                         float rowY = (float)(tintIdx * 4) + 0.5f;
                         if (rowY >= (float)palHeight) rowY = (float)palHeight - 0.5f;
                         entry.params.tintSelector = rowY / (float)palHeight;
+
+                        static bool s_LoggedLeanprkPal = false;
+                        if (!s_LoggedLeanprkPal && entry.paletteRwTex && entry.paletteRwTex->name &&
+                            _stricmp(entry.paletteRwTex->name, "sc1_01_leanprk_build2_pal") == 0)
+                        {
+                            s_LoggedLeanprkPal = true;
+                            if (entry.paletteD3DTex && entry.paletteD3DTex->GetType() == D3DRTYPE_TEXTURE) {
+                                IDirect3DTexture9* pTex = (IDirect3DTexture9*)entry.paletteD3DTex;
+                                D3DSURFACE_DESC desc;
+                                pTex->GetLevelDesc(0, &desc);
+                                WriteLog("[PAL DUMP] name=%s W=%u H=%u Levels=%u Format=0x%X Pool=%u tintSelector=%.5f",
+                                    entry.paletteRwTex->name, desc.Width, desc.Height, pTex->GetLevelCount(),
+                                    (unsigned int)desc.Format, (unsigned int)desc.Pool, entry.params.tintSelector);
+
+                                if (desc.Format == D3DFMT_A8R8G8B8 || desc.Format == D3DFMT_X8R8G8B8) {
+                                    D3DLOCKED_RECT lr;
+                                    if (SUCCEEDED(pTex->LockRect(0, &lr, nullptr, D3DLOCK_READONLY))) {
+                                        for (UINT y = 0; y < desc.Height && y < 4; y++) {
+                                            const DWORD* row = (const DWORD*)((const BYTE*)lr.pBits + y * lr.Pitch);
+                                            WriteLog("  Row Y=%u: X0=0x%08X X1=0x%08X X2=0x%08X X3=0x%08X ... X31=0x%08X X62=0x%08X X63=0x%08X",
+                                                y, row[0], row[1], row[2], row[3],
+                                                (desc.Width > 31) ? row[31] : 0,
+                                                (desc.Width > 62) ? row[62] : 0,
+                                                (desc.Width > 63) ? row[63] : 0);
+                                        }
+                                        pTex->UnlockRect(0);
+                                    }
+                                }
+                            }
+                        }
+
+                        static std::vector<std::string> s_LoggedPalettes;
+                        if (entry.paletteRwTex && entry.paletteRwTex->name) {
+                            std::string pName = entry.paletteRwTex->name;
+                            bool already = false;
+                            for (const auto& s : s_LoggedPalettes) if (s == pName) { already = true; break; }
+                            if (!already && s_LoggedPalettes.size() < 20) {
+                                s_LoggedPalettes.push_back(pName);
+                                WriteLog("[SCENE PALETTE] dType=%u base=[%s] pal=[%s] palH=%u tintIdx=%u palV=%.4f",
+                                    entry.decalType,
+                                    (entry.baseRwTex && entry.baseRwTex->name) ? entry.baseRwTex->name : "none",
+                                    pName.c_str(), palHeight, tintIdx, entry.params.tintSelector);
+                            }
+                        }
                     }
 
                     if (entry.baseD3DTex) {
