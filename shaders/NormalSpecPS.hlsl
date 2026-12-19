@@ -47,27 +47,32 @@ float4 main(PS_INPUT input) : COLOR
 
     float3 baseColor;
     if (g_Flags.z > 0.5f) {
-	float palU = (input.vertColor.b * 255.0f + 0.5f) / 64.0f;
-	float palV = saturate(g_Flags.w);
+        float scaledB = min(input.vertColor.b * 4.0f, 3.999f);
+        float subRow  = floor(scaledB);
+        float rawU    = frac(scaledB);
+
+        float palU = rawU;
+        float palV = saturate(g_Flags.w + subRow * (1.0f / 16.0f));
 
         float3 palSample = tex2Dlod(texPalette, float4(palU, palV, 0.0f, 0.0f)).rgb;
 
         if (g_DecalMode.x > 0.5f) {
+            float luma = dot(palSample, float3(0.299f, 0.587f, 0.114f));
+            palSample = clamp(float3(luma, luma, luma), 0.65f, 1.0f);
             baseColor = diffTex.rgb * palSample;
         } else {
-            float3 finalTint = lerp(float3(1.0f, 1.0f, 1.0f), palSample, diffTex.a);
+            // В Xbox 360 PS_DeferredTextured: diffTex.rgb * tintColor напрямую
             float ao = lerp(0.55f, 0.95f, input.vertColor.g);
-            baseColor = diffTex.rgb * finalTint * ao;
+            baseColor = diffTex.rgb * palSample * ao;
         }
-    }
-
-    else if (g_DecalMode.x > 0.5f) {
+    } else if (g_DecalMode.x > 0.5f) {
         float light = lerp(0.72f, 1.0f, input.vertColor.g);
         baseColor = diffTex.rgb * light;
     } else {
         float ao = lerp(0.45f, 0.74f, input.vertColor.g);
         baseColor = diffTex.rgb * ao;
     }
+
 
     float2 detailOffset = float2(0.0f, 0.0f);
     if (g_DecalMode.y > 0.5f) {
@@ -125,6 +130,5 @@ float4 main(PS_INPUT input) : COLOR
         clip(outAlpha - 0.015f);
     }
 
-    // Временная диагностика UV: покажет, в какой зоне текстуры лежат крышка и корпус
     return float4(saturate(finalRGB), outAlpha);
 }
